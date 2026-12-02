@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'title' => 'Questionário técnico de britagem e crivagem',
+    'description' => 'Envie os dados do seu projeto de britagem e crivagem à AMIS.',
+    'back' => 'Voltar aos serviços',
+    'intro' => 'Conte-nos o que pretende produzir e os dados que já tem. Os campos técnicos sem resposta poderão ser esclarecidos pela nossa equipa.',
+    'section_contact' => '1. Empresa e contacto',
+    'section_project' => '2. Projeto e apoio pretendido',
+    'section_material' => '3. Material de alimentação',
+    'section_output' => '4. Produto e capacidade',
+    'section_site' => '5. Instalação e condições do local',
+    'select' => 'Selecione, se souber',
+    'unknown_hint' => 'Indique apenas valores medidos ou identificados como estimativas. Não há parâmetros assumidos por defeito.',
+    'submit_hint' => 'As respostas chegam ao painel da AMIS. A nossa equipa poderá pedir dados adicionais antes de preparar a proposta.',
+    'submit' => 'Enviar questionário',
+    'success' => 'Questionário recebido. A equipa AMIS analisará os dados e entrará em contacto consigo.',
+    'validation_error' => 'Revise os campos indicados antes de enviar.',
+    'fields' => [
+        'company' => 'Nome da organização', 'name' => 'Pessoa de contacto', 'email' => 'Email', 'phone' => 'Telefone',
+        'company_location' => 'Localização da empresa', 'project_location' => 'Local de implantação do projeto',
+        'project_type' => 'Tipo de projeto', 'support' => 'Apoio pretendido', 'stage' => 'Fase atual',
+        'objective' => 'Objetivo e problema a resolver', 'material' => 'Material / minério / rocha',
+        'feed_size_mm' => 'Granulometria máxima de entrada (mm)', 'moisture_pct' => 'Humidade (%)',
+        'abrasiveness' => 'Abrasividade ou ensaio disponível', 'feed_distribution' => 'Distribuição granulométrica da alimentação (frações e %)',
+        'target_fractions' => 'Frações pretendidas no produto final (mm e %)', 'product_quality' => 'Requisitos de qualidade do produto',
+        'capacity_t_h' => 'Capacidade necessária (t/h)', 'days_year' => 'Dias de operação por ano',
+        'shifts_day' => 'Turnos por dia', 'hours_shift' => 'Horas por turno', 'configuration' => 'Configuração pretendida',
+        'power_source' => 'Fonte de energia e tensão disponível', 'environment' => 'Clima, água, ambiente e segurança',
+        'existing_equipment' => 'Equipamentos existentes ou a substituir', 'other_requirements' => 'Outros requisitos e prazo pretendido',
+    ],
+    'options' => [
+        'project_type' => ['novo' => 'Novo projeto', 'expansao' => 'Expansão da produção', 'modernizacao' => 'Modernização / reconstrução'],
+        'stage' => ['estudo' => 'Estudo inicial', 'projeto' => 'Projeto', 'construcao' => 'Construção', 'operacao' => 'Operação'],
+        'support' => ['consultoria' => 'Consultoria técnica', 'projeto' => 'Projeto técnico', 'equipamento' => 'Seleção / aquisição de equipamento', 'manutencao' => 'Manutenção / peças', 'construcao' => 'Construção / instalação', 'outro' => 'Outro'],
+        'configuration' => ['fixa' => 'Fixa', 'movel' => 'Móvel', 'semimovel' => 'Semimóvel', 'indefinida' => 'A definir'],
+    ],
+];

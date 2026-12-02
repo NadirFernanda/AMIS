@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'title' => 'Crushing and screening technical questionnaire',
+    'description' => 'Send AMIS your crushing and screening project details.',
+    'back' => 'Back to services',
+    'intro' => 'Tell us what you want to produce and what data you already have. Our team can clarify unanswered technical fields with you.',
+    'section_contact' => '1. Company and contact',
+    'section_project' => '2. Project and requested support',
+    'section_material' => '3. Feed material',
+    'section_output' => '4. Product and capacity',
+    'section_site' => '5. Installation and site conditions',
+    'select' => 'Select if known',
+    'unknown_hint' => 'Enter measured values or mark figures as estimates. No technical parameters are assumed by default.',
+    'submit_hint' => 'Your answers go to the AMIS team. We may request additional data before preparing a proposal.',
+    'submit' => 'Send questionnaire',
+    'success' => 'Questionnaire received. The AMIS team will review the details and contact you.',
+    'validation_error' => 'Please review the indicated fields before sending.',
+    'fields' => [
+        'company' => 'Organisation name', 'name' => 'Contact person', 'email' => 'Email', 'phone' => 'Phone',
+        'company_location' => 'Company location', 'project_location' => 'Project site',
+        'project_type' => 'Project type', 'support' => 'Support required', 'stage' => 'Current stage',
+        'objective' => 'Objective and problem to solve', 'material' => 'Material / ore / rock',
+        'feed_size_mm' => 'Maximum feed size (mm)', 'moisture_pct' => 'Moisture (%)',
+        'abrasiveness' => 'Abrasiveness or available test', 'feed_distribution' => 'Feed size distribution (fractions and %)',
+        'target_fractions' => 'Target product fractions (mm and %)', 'product_quality' => 'Product quality requirements',
+        'capacity_t_h' => 'Required capacity (t/h)', 'days_year' => 'Operating days per year',
+        'shifts_day' => 'Shifts per day', 'hours_shift' => 'Hours per shift', 'configuration' => 'Preferred configuration',
+        'power_source' => 'Power source and available voltage', 'environment' => 'Climate, water, environment and safety',
+        'existing_equipment' => 'Existing equipment or equipment to replace', 'other_requirements' => 'Other requirements and target schedule',
+    ],
+    'options' => [
+        'project_type' => ['novo' => 'New project', 'expansao' => 'Production expansion', 'modernizacao' => 'Upgrade / rebuild'],
+        'stage' => ['estudo' => 'Initial study', 'projeto' => 'Design', 'construcao' => 'Construction', 'operacao' => 'Operation'],
+        'support' => ['consultoria' => 'Technical consultancy', 'projeto' => 'Technical design', 'equipamento' => 'Equipment selection / procurement', 'manutencao' => 'Maintenance / spare parts', 'construcao' => 'Construction / installation', 'outro' => 'Other'],
+        'configuration' => ['fixa' => 'Fixed', 'movel' => 'Mobile', 'semimovel' => 'Semi-mobile', 'indefinida' => 'To be defined'],
+    ],
+];

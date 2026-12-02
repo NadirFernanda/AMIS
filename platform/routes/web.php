@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\CrushingQuestionnaireController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\Admin\AdminController;
@@ -17,6 +18,9 @@ use App\Http\Controllers\Admin\TestemunhosAdminController;
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/servicos', [PublicController::class, 'services'])->name('services');
+Route::get('/questionario-britagem-crivagem', [CrushingQuestionnaireController::class, 'create'])->name('questionnaire.crushing');
+Route::post('/questionario-britagem-crivagem', [CrushingQuestionnaireController::class, 'store'])
+     ->name('questionnaire.crushing.store')->middleware('throttle:3,1');
 Route::get('/fornecedores', [PublicController::class, 'fornecedores'])->name('fornecedores');
 Route::post('/fornecedores/{fornecedor}/pedido', [PublicController::class, 'pedirIntroducaoFornecedor'])
      ->name('fornecedores.pedido')->middleware('throttle:5,1');

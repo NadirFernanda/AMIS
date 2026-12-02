@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'title' => 'Questionnaire technique de concassage et criblage',
+    'description' => 'Transmettez à AMIS les données de votre projet de concassage et de criblage.',
+    'back' => 'Retour aux services',
+    'intro' => 'Décrivez le produit souhaité et les données déjà disponibles. Notre équipe pourra préciser avec vous les points techniques non renseignés.',
+    'section_contact' => '1. Entreprise et contact',
+    'section_project' => '2. Projet et accompagnement souhaité',
+    'section_material' => '3. Matériau à traiter',
+    'section_output' => '4. Produit et capacité',
+    'section_site' => '5. Installation et conditions du site',
+    'select' => 'Sélectionner si connu',
+    'unknown_hint' => 'Indiquez les valeurs mesurées ou signalez les estimations. Aucun paramètre technique n’est présumé.',
+    'submit_hint' => 'Vos réponses parviennent à l’équipe AMIS. Nous pourrons demander des données complémentaires avant toute proposition.',
+    'submit' => 'Envoyer le questionnaire',
+    'success' => 'Questionnaire reçu. L’équipe AMIS examinera les données et vous contactera.',
+    'validation_error' => 'Veuillez vérifier les champs indiqués avant l’envoi.',
+    'fields' => [
+        'company' => 'Nom de l’organisation', 'name' => 'Personne à contacter', 'email' => 'Email', 'phone' => 'Téléphone',
+        'company_location' => 'Localisation de l’entreprise', 'project_location' => 'Site du projet',
+        'project_type' => 'Type de projet', 'support' => 'Accompagnement souhaité', 'stage' => 'Phase actuelle',
+        'objective' => 'Objectif et problème à résoudre', 'material' => 'Matériau / minerai / roche',
+        'feed_size_mm' => 'Granulométrie maximale en entrée (mm)', 'moisture_pct' => 'Humidité (%)',
+        'abrasiveness' => 'Abrasivité ou essai disponible', 'feed_distribution' => 'Granulométrie d’alimentation (fractions et %)',
+        'target_fractions' => 'Fractions du produit souhaité (mm et %)', 'product_quality' => 'Exigences de qualité du produit',
+        'capacity_t_h' => 'Capacité requise (t/h)', 'days_year' => 'Jours de fonctionnement par an',
+        'shifts_day' => 'Équipes par jour', 'hours_shift' => 'Heures par équipe', 'configuration' => 'Configuration souhaitée',
+        'power_source' => 'Source d’énergie et tension disponible', 'environment' => 'Climat, eau, environnement et sécurité',
+        'existing_equipment' => 'Équipements existants ou à remplacer', 'other_requirements' => 'Autres exigences et délai souhaité',
+    ],
+    'options' => [
+        'project_type' => ['novo' => 'Nouveau projet', 'expansao' => 'Extension de la production', 'modernizacao' => 'Modernisation / reconstruction'],
+        'stage' => ['estudo' => 'Étude initiale', 'projeto' => 'Conception', 'construcao' => 'Construction', 'operacao' => 'Exploitation'],
+        'support' => ['consultoria' => 'Conseil technique', 'projeto' => 'Étude technique', 'equipamento' => 'Sélection / achat d’équipements', 'manutencao' => 'Maintenance / pièces', 'construcao' => 'Construction / installation', 'outro' => 'Autre'],
+        'configuration' => ['fixa' => 'Fixe', 'movel' => 'Mobile', 'semimovel' => 'Semi-mobile', 'indefinida' => 'À définir'],
+    ],
+];

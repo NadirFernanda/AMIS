@@ -30,11 +30,10 @@
                 <h3 class="text-xl font-bold text-[#1a3a5c]">{{ __('services.questionnaire_title') }}</h3>
                 <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{{ __('services.questionnaire_desc') }}</p>
                 <div class="mt-5 flex flex-wrap items-center gap-4">
-                    <a href="{{ asset('formularios/questionario-britagem-crivagem-amis.pdf') }}" download
+                    <a href="{{ route('questionnaire.crushing') }}"
                        class="inline-flex rounded-xl bg-[#1a3a5c] px-5 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">
-                        {{ __('services.questionnaire_download') }}
+                        {{ __('services.questionnaire_open') }}
                     </a>
-                    <span class="text-sm text-slate-600">{{ __('services.questionnaire_send') }} <a href="mailto:info@amis.ao" class="font-semibold text-[#1a3a5c] underline">info@amis.ao</a></span>
                 </div>
             </div>
         </div>

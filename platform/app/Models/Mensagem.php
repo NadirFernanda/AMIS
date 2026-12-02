@@ -20,6 +20,7 @@ class Mensagem extends Model
             'tratamento' => 'Tratamento mineral',
             'planeamento' => 'Planeamento de minas',
             'prospeccao' => 'Prospeção geológica',
+            'britagem_crivagem' => 'Questionário: britagem e crivagem',
             'parceria' => 'Parceria',
             default => 'Outro assunto',
         };

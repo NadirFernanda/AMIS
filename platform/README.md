@@ -4,7 +4,7 @@ Aplicação Laravel do site institucional e painel administrativo da **AMIS (Ang
 
 A AMIS recebe necessidades específicas de empresas mineiras e apresenta propostas de consultoria em quatro áreas: **equipamentos e manutenção, esquemas de tratamento mineral, planeamento de novas minas e prospeção geológica**. O âmbito e o preço são definidos por proposta para cada trabalho; o site não apresenta preços fixos. O directório de fornecedores apoia os pedidos relacionados com equipamentos.
 
-Para projetos de britagem e crivagem, o cliente pode descarregar o [questionário técnico preenchível](public/formularios/questionario-britagem-crivagem-amis.pdf) na página de serviços, guardar as respostas no PDF e enviá-las para `info@amis.ao` após o primeiro contacto. O ficheiro é gerado por `python scripts/generate_crushing_questionnaire.py` (requer `reportlab`). Os dados operacionais são preenchidos pelo cliente; não há valores técnicos assumidos por defeito.
+Para projetos de britagem e crivagem, o cliente pode preencher o questionário técnico online na página de serviços. O pedido é guardado como mensagem no painel administrativo, com os dados operacionais indicados pelo cliente. Não há valores técnicos assumidos por defeito.
 
 ---
 
