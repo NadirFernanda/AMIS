@@ -121,6 +121,12 @@
                                     </svg>
                                     Entrar em Contacto
                                 </a>
+                                @if($membro->slug === 'fernanda-goncalves')
+                                <a href="https://www.fernandagoncalves.dev/" target="_blank" rel="noopener noreferrer"
+                                   class="mt-4 block text-center text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">
+                                    {{ __('about.view_portfolio') }} ↗
+                                </a>
+                                @endif
                             </div>
                         </div>
                     </div>

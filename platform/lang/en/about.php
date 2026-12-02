@@ -13,6 +13,7 @@ return [
     'team_title'        => 'Our Founders',
     'team_desc'         => 'Angolan professionals with international training and experience, who founded AMIS with a vision to transform the mining sector.',
     'view_profile'      => 'View Full Profile',
+    'view_portfolio'    => 'View portfolio',
     'no_team'           => 'Team not yet configured.',
     'no_stats'          => 'No statistics configured.',
     'cta_title'         => 'Join AMIS',

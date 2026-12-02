@@ -13,6 +13,7 @@ return [
     'team_title'        => 'Nos Fondateurs',
     'team_desc'         => 'Professionnels angolais avec une formation et une expérience internationales, qui ont fondé AMIS avec la vision de transformer le secteur minier.',
     'view_profile'      => 'Voir le Profil Complet',
+    'view_portfolio'    => 'Voir le portfolio',
     'no_team'           => 'Équipe pas encore configurée.',
     'no_stats'          => 'Aucune statistique configurée.',
     'cta_title'         => 'Rejoignez AMIS',

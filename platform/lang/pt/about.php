@@ -13,6 +13,7 @@ return [
     'team_title'        => 'Os Nossos Fundadores',
     'team_desc'         => 'Profissionais angolanos com formação e experiência internacional, que fundaram a AMIS com a visão de transformar o sector mineiro.',
     'view_profile'      => 'Ver Perfil Completo',
+    'view_portfolio'    => 'Ver portfólio',
     'no_team'           => 'Equipa ainda não configurada.',
     'no_stats'          => 'Sem estatísticas configuradas.',
     'cta_title'         => 'Junte-se à AMIS',
