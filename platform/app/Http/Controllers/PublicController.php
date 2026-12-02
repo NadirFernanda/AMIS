@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Consultoria;
 use App\Models\Membro;
 use App\Models\Equipamento;
 use App\Models\Fornecedor;
@@ -28,9 +27,7 @@ class PublicController extends Controller
 
     public function services(): View
     {
-        $consultorias = Consultoria::ativos()->get();
-        $equipamentos = Equipamento::ativos()->get();
-        return view('pages.services', compact('consultorias', 'equipamentos'));
+        return view('pages.services');
     }
 
     public function fornecedores(Request $request): View
@@ -103,7 +100,7 @@ class PublicController extends Controller
             'name'    => ['required', 'string', 'max:100'],
             'email'   => ['required', 'email', 'max:100'],
             'company' => ['nullable', 'string', 'max:100'],
-            'subject' => ['required', 'in:consultoria,equipamentos,parceria,outro'],
+            'subject' => ['required', 'in:consultoria,equipamentos,tratamento,planeamento,prospeccao,parceria,outro'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
         ]);
 
@@ -116,6 +113,6 @@ class PublicController extends Controller
             'message' => $validated['message'],
         ]);
 
-        return redirect()->route('contact')->with('success', 'Mensagem recebida! Entraremos em contacto em até 24 horas.');
+        return redirect()->route('contact')->with('success', 'Mensagem recebida! Entraremos em contacto consigo.');
     }
 }

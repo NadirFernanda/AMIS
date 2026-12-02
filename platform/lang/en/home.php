@@ -1,19 +1,19 @@
 <?php
 return [
-    'hero_badge'       => 'Technical diagnostics · Mining operations',
-    'hero_title_1'     => 'Identify',
-    'hero_title_2'     => 'production losses',
-    'hero_title_3'     => 'at your mining operation',
-    'hero_desc'        => 'We analyse downtime and processing equipment performance to help define technical priorities and an action plan.',
+    'hero_badge'       => 'Mining consultancy · Angola',
+    'hero_title_1'     => 'Consulting for',
+    'hero_title_2'     => 'the challenges',
+    'hero_title_3'     => 'of your mining operation',
+    'hero_desc'        => 'Equipment, mineral processing, new mine planning and prospecting. Tell us what you need and we will define a tailored technical approach.',
     'cta_suppliers'    => 'View Suppliers',
-    'cta_consulting'   => 'Request a Diagnostic',
+    'cta_consulting'   => 'Describe Your Need',
     'scroll_explore'   => 'Explore',
     'no_stats'         => 'No statistics available.',
 
     // Services section
     'services_label'   => 'What we do',
-    'services_title'   => 'Start by identifying the problem',
-    'services_desc'    => 'A technical diagnostic helps prioritise operational actions and assess equipment needs.',
+    'services_title'   => 'Consulting for every stage of a mining project',
+    'services_desc'    => 'We receive technical challenges from mining companies and propose studies, plans and support suited to each case.',
     'popular_badge'    => 'Popular',
     'learn_more'       => 'Learn more',
     'see_suppliers'    => 'View suppliers',

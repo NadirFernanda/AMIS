@@ -126,13 +126,24 @@
 
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-1.5">{{ __('contact.field_subject') }} <span class="text-red-500">*</span></label>
+                            @php
+                                $serviceSubjects = ['consultoria', 'equipamentos', 'tratamento', 'planeamento', 'prospeccao'];
+                                $selectedSubject = old('subject', in_array(request('servico'), $serviceSubjects, true) ? request('servico') : null);
+                            @endphp
                             <select name="subject" required
                                 class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1a3a5c]/30 focus:border-[#1a3a5c] transition-all bg-white">
-                                <option value="" disabled {{ old('subject', request('servico') === 'diagnostico' ? 'consultoria' : null) ? '' : 'selected' }}>{{ __('contact.field_subject') }}</option>
-                                <option value="consultoria" {{ old('subject', request('servico') === 'diagnostico' ? 'consultoria' : null) == 'consultoria' ? 'selected' : '' }}>{{ __('contact.subject_consulting') }}</option>
-                                <option value="equipamentos" {{ old('subject') == 'equipamentos' ? 'selected' : '' }}>{{ __('contact.subject_equipment') }}</option>
-                                <option value="parceria" {{ old('subject') == 'parceria' ? 'selected' : '' }}>{{ __('contact.subject_partnership') }}</option>
-                                <option value="outro" {{ old('subject') == 'outro' ? 'selected' : '' }}>{{ __('contact.subject_general') }}</option>
+                                <option value="" disabled @selected(!$selectedSubject)>{{ __('contact.field_subject') }}</option>
+                                @foreach([
+                                    'consultoria' => __('contact.subject_consulting'),
+                                    'equipamentos' => __('contact.subject_equipment'),
+                                    'tratamento' => __('contact.subject_processing'),
+                                    'planeamento' => __('contact.subject_planning'),
+                                    'prospeccao' => __('contact.subject_prospecting'),
+                                    'parceria' => __('contact.subject_partnership'),
+                                    'outro' => __('contact.subject_general'),
+                                ] as $value => $label)
+                                <option value="{{ $value }}" @selected($selectedSubject === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                             @error('subject')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
@@ -141,7 +152,7 @@
                             <label class="block text-sm font-semibold text-slate-700 mb-1.5">{{ __('contact.field_message') }} <span class="text-red-500">*</span></label>
                             <textarea name="message" rows="5" required
                                 class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1a3a5c]/30 focus:border-[#1a3a5c] transition-all resize-none"
-                                placeholder="{{ request('servico') === 'diagnostico' ? __('contact.placeholder_diagnostic') : __('contact.placeholder_message') }}">{{ old('message') }}</textarea>
+                                placeholder="{{ __('contact.placeholder_message') }}">{{ old('message') }}</textarea>
                             @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
 

@@ -137,7 +137,7 @@
                 <div>
                     <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">{{ __('nav.footer_services') }}</h4>
                     <ul class="space-y-2">
-                        <li><a href="{{ route('services') }}#consultoria" class="text-slate-400 hover:text-[#c9922a] text-sm transition-colors">{{ __('nav.tech_consulting') }}</a></li>
+                        <li><a href="{{ route('services') }}#areas" class="text-slate-400 hover:text-[#c9922a] text-sm transition-colors">{{ __('nav.tech_consulting') }}</a></li>
                         <li><a href="{{ route('fornecedores') }}" class="text-slate-400 hover:text-[#c9922a] text-sm transition-colors">{{ __('nav.suppliers_network') }}</a></li>
                         <li><a href="{{ route('services') }}#equipamentos" class="text-slate-400 hover:text-[#c9922a] text-sm transition-colors">{{ __('nav.equipment') }}</a></li>
                         <li><a href="{{ route('about') }}" class="text-slate-400 hover:text-[#c9922a] text-sm transition-colors">{{ __('nav.about_amis') }}</a></li>

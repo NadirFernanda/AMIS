@@ -1,11 +1,8 @@
 # AMIS — Plataforma Web
 
-Aplicação Laravel do site institucional e painel administrativo da **AMIS (Angola Mining Innovation & Solutions)**, focada em dois negócios:
+Aplicação Laravel do site institucional e painel administrativo da **AMIS (Angola Mining Innovation & Solutions)**.
 
-**Oferta principal em validação:** diagnóstico técnico de perdas de produção em unidades de tratamento mineiro. O âmbito e o preço são definidos por proposta para cada operação; o site não apresenta preços fixos.
-
-1. **Consultoria técnica** para empresas mineiras (pacotes de consultoria, pedidos via formulário de contacto).
-2. **Ligação a fornecedores de equipamentos mineiros** — directório público de fornecedores por categoria, com pedido de introdução mediado pela AMIS.
+A AMIS recebe necessidades específicas de empresas mineiras e apresenta propostas de consultoria em quatro áreas: **equipamentos e manutenção, esquemas de tratamento mineral, planeamento de novas minas e prospeção geológica**. O âmbito e o preço são definidos por proposta para cada trabalho; o site não apresenta preços fixos. O directório de fornecedores apoia os pedidos relacionados com equipamentos.
 
 ---
 

@@ -26,7 +26,7 @@
                     {{ __('home.hero_desc') }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('contact', ['servico' => 'diagnostico']) }}"
+                    <a href="{{ route('contact') }}"
                        class="inline-flex items-center justify-center gap-2 bg-[#c9922a] hover:bg-[#a67a22] text-white font-semibold px-7 py-3.5 rounded-lg transition-colors text-sm shadow-lg">
                         {{ __('home.cta_consulting') }}
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,133 +74,19 @@
     </section>
 
     {{-- SERVIÇOS --}}
-    <section class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('home.services_label') }}</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a3a5c] mt-2">{{ __('home.services_title') }}</h2>
-                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">{{ __('home.services_desc') }}</p>
+    <section class="bg-slate-50 py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 max-w-3xl">
+                <span class="text-sm font-semibold uppercase tracking-wider text-[#c9922a]">{{ __('home.services_label') }}</span>
+                <h2 class="mt-2 text-3xl font-extrabold text-[#1a3a5c] sm:text-4xl">{{ __('home.services_title') }}</h2>
+                <p class="mt-4 leading-relaxed text-slate-600">{{ __('home.services_desc') }}</p>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {{-- Consultoria --}}
-                <div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl hover:border-[#1a3a5c]/20 transition-all">
-                    <div class="relative h-44 overflow-hidden">
-                        <img src="/img/4.jpeg" alt="Consultoria Técnica" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#1a3a5c]/80 via-[#1a3a5c]/20 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4">
-                            <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
-                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                    <h3 class="text-xl font-bold text-[#1a3a5c] mb-3">{{ __('home.cons_title') }}</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed mb-6">{{ __('home.cons_desc') }}</p>
-                    <div class="space-y-2 mb-6">
-                        @foreach(__('home.cons_items') as $item)
-                        <div class="flex items-center gap-2 text-sm text-slate-600">
-                            <svg class="w-4 h-4 text-[#0d8a7d] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            {{ $item }}
-                        </div>
-                        @endforeach
-                    </div>
-                    <div class="border-t border-slate-100 pt-5 flex items-end justify-end">
-                        <a href="{{ route('services') }}#diagnostico"
-                           class="text-[#1a3a5c] hover:text-[#c9922a] text-sm font-semibold flex items-center gap-1 transition-colors">
-                            {{ __('home.learn_more') }}
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                            </svg>
-                        </a>
-                    </div>
-                    </div>
-                </div>
-
-                {{-- Fornecedores --}}
-                <div class="group bg-[#1a3a5c] border border-[#1a3a5c] rounded-2xl hover:shadow-xl transition-all relative overflow-hidden">
-                    <div class="relative h-44 overflow-hidden">
-                        <img src="/img/5.jpeg" alt="Fornecedores de Equipamentos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#1a3a5c] via-[#1a3a5c]/60 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4">
-                            <div class="w-10 h-10 bg-[#c9922a]/30 backdrop-blur rounded-xl flex items-center justify-center">
-                                <svg class="w-5 h-5 text-[#c9922a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4a4 4 0 014-4h10a4 4 0 014 4v4M12 13a4 4 0 100-8 4 4 0 000 8z"/>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                    <h3 class="text-xl font-bold text-white mb-3">{{ __('home.supp_title') }}</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">{{ __('home.supp_desc') }}</p>
-                    <div class="space-y-2 mb-6">
-                        @foreach(__('home.supp_items') as $item)
-                        <div class="flex items-center gap-2 text-sm text-slate-300">
-                            <svg class="w-4 h-4 text-[#c9922a] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            {{ $item }}
-                        </div>
-                        @endforeach
-                    </div>
-                    <div class="border-t border-white/10 pt-5 flex items-end justify-end">
-                        <a href="{{ route('fornecedores') }}"
-                           class="text-[#c9922a] hover:text-white text-sm font-semibold flex items-center gap-1 transition-colors">
-                            {{ __('home.see_suppliers') }}
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                            </svg>
-                        </a>
-                    </div>
-                    </div>
-                </div>
-
-                {{-- Equipamentos --}}
-                <div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl hover:border-[#0d8a7d]/20 transition-all">
-                    <div class="relative h-44 overflow-hidden">
-                        <img src="/img/6.jpeg" alt="Equipamentos Mineiros" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0d8a7d]/80 via-[#0d8a7d]/20 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4">
-                            <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
-                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                    <h3 class="text-xl font-bold text-[#1a3a5c] mb-3">{{ __('home.equip_title') }}</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed mb-6">{{ __('home.equip_desc') }}</p>
-                    <div class="space-y-2 mb-6">
-                        @foreach(__('home.equip_items') as $item)
-                        <div class="flex items-center gap-2 text-sm text-slate-600">
-                            <svg class="w-4 h-4 text-[#0d8a7d] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            {{ $item }}
-                        </div>
-                        @endforeach
-                    </div>
-                    <div class="border-t border-slate-100 pt-5 flex items-end justify-end">
-                        <a href="{{ route('services') }}#equipamentos"
-                           class="text-[#0d8a7d] hover:text-[#c9922a] text-sm font-semibold flex items-center gap-1 transition-colors">
-                            {{ __('home.learn_more') }}
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                            </svg>
-                        </a>
-                    </div>
-                    </div>
-                </div>
+            <x-mining-services />
+            <div class="mt-10">
+                <a href="{{ route('contact') }}" class="inline-flex rounded-xl bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_consulting') }}</a>
             </div>
         </div>
     </section>
-
     {{-- PHOTO STRIP --}}
     <section class="py-0 overflow-hidden">
         <div class="flex gap-0 h-32 sm:h-44">
@@ -214,6 +100,7 @@
     </section>
 
     {{-- FORNECEDORES EM DESTAQUE --}}
+    @if($fornecedoresDestaque->isNotEmpty())
     <section class="py-24 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -256,6 +143,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- PROJETOS EM DESTAQUE --}}
     @if($projectos->count())
@@ -410,7 +298,7 @@
             <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">{{ __('home.cta_section_title') }}</h2>
             <p class="text-white/80 text-lg mb-10">{{ __('home.cta_section_desc') }}</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('services') }}#consultoria"
+                <a href="{{ route('contact') }}"
                    class="inline-flex items-center justify-center gap-2 bg-white text-[#c9922a] hover:bg-slate-100 font-bold px-8 py-3.5 rounded-lg transition-colors text-sm shadow-lg">
                     {{ __('home.cta_contact') }}
                 </a>

@@ -1,19 +1,19 @@
 <?php
 return [
-    'hero_badge'       => 'Diagnostic technique · Opérations minières',
-    'hero_title_1'     => 'Identifiez les',
-    'hero_title_2'     => 'pertes de production',
+    'hero_badge'       => 'Conseil minier · Angola',
+    'hero_title_1'     => 'Des conseils pour',
+    'hero_title_2'     => 'les défis',
     'hero_title_3'     => 'de votre exploitation minière',
-    'hero_desc'        => 'Nous analysons les arrêts et la performance des équipements de traitement pour définir les priorités techniques et un plan d\'action.',
+    'hero_desc'        => 'Équipements, traitement des minerais, planification de nouvelles mines et prospection. Décrivez votre besoin pour définir une approche technique adaptée.',
     'cta_suppliers'    => 'Voir les Fournisseurs',
-    'cta_consulting'   => 'Demander un Diagnostic',
+    'cta_consulting'   => 'Présenter Votre Besoin',
     'scroll_explore'   => 'Explorer',
     'no_stats'         => 'Aucune statistique disponible.',
 
     // Services section
     'services_label'   => 'Ce que nous faisons',
-    'services_title'   => 'Commencez par identifier le problème',
-    'services_desc'    => 'Un diagnostic technique aide à prioriser les actions et à évaluer les besoins en équipements.',
+    'services_title'   => 'Conseil pour chaque étape d\'un projet minier',
+    'services_desc'    => 'Nous recevons les défis techniques des entreprises minières et proposons des études, plans et accompagnements adaptés.',
     'popular_badge'    => 'Populaire',
     'learn_more'       => 'En savoir plus',
     'see_suppliers'    => 'Voir les fournisseurs',

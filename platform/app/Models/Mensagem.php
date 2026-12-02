@@ -12,6 +12,19 @@ class Mensagem extends Model
 
     protected $casts = ['lida' => 'boolean'];
 
+    public function getSubjectLabelAttribute(): string
+    {
+        return match ($this->subject) {
+            'consultoria' => 'Consultoria mineira',
+            'equipamentos' => 'Equipamentos e manutenção',
+            'tratamento' => 'Tratamento mineral',
+            'planeamento' => 'Planeamento de minas',
+            'prospeccao' => 'Prospeção geológica',
+            'parceria' => 'Parceria',
+            default => 'Outro assunto',
+        };
+    }
+
     public function fornecedor()
     {
         return $this->belongsTo(Fornecedor::class);

@@ -65,7 +65,7 @@
                                 @case('parceria') bg-purple-100 text-purple-700 @break
                                 @default bg-slate-100 text-slate-600
                             @endswitch
-                        ">{{ ucfirst($m->subject) }}</span>
+                        ">{{ $m->subject_label }}</span>
                     </td>
 
                     {{-- Pré-visualização --}}

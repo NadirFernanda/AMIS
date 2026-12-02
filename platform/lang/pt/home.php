@@ -1,19 +1,19 @@
 <?php
 return [
-    'hero_badge'       => 'Diagnóstico técnico · Operações mineiras',
-    'hero_title_1'     => 'Identifique as',
-    'hero_title_2'     => 'perdas de produção',
-    'hero_title_3'     => 'na sua operação mineira',
-    'hero_desc'        => 'Analisamos paragens e desempenho dos equipamentos de tratamento para ajudar a definir prioridades técnicas e um plano de ação.',
+    'hero_badge'       => 'Consultoria mineira · Angola',
+    'hero_title_1'     => 'Consultoria para',
+    'hero_title_2'     => 'os desafios',
+    'hero_title_3'     => 'da sua operação mineira',
+    'hero_desc'        => 'Equipamentos, tratamento mineral, planeamento de novas minas e prospeção. Apresente a sua necessidade e definimos uma solução técnica à medida.',
     'cta_suppliers'    => 'Ver Fornecedores',
-    'cta_consulting'   => 'Solicitar Diagnóstico',
+    'cta_consulting'   => 'Apresentar Necessidade',
     'scroll_explore'   => 'Explorar',
     'no_stats'         => 'Sem estatísticas.',
 
     // Services section
     'services_label'   => 'O que fazemos',
-    'services_title'   => 'Comece por identificar o problema',
-    'services_desc'    => 'Um diagnóstico técnico ajuda a priorizar ações na operação e a avaliar necessidades de equipamentos.',
+    'services_title'   => 'Consultoria para cada fase do projeto mineiro',
+    'services_desc'    => 'Recebemos desafios técnicos de empresas mineiras e propomos estudos, planos e acompanhamento adequados a cada caso.',
     'popular_badge'    => 'Popular',
     'learn_more'       => 'Saber mais',
     'see_suppliers'    => 'Ver fornecedores',

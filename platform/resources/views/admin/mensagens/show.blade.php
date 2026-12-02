@@ -55,14 +55,14 @@
                         @case('parceria') bg-purple-100 text-purple-700 @break
                         @default bg-slate-100 text-slate-600
                     @endswitch
-                ">{{ ucfirst($mensagem->subject) }}</span>
+                ">{{ $mensagem->subject_label }}</span>
             </div>
             <div class="bg-slate-50 rounded-xl p-5 text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">{{ $mensagem->message }}</div>
         </div>
 
         {{-- Acções --}}
         <div class="flex items-center gap-3">
-            <a href="mailto:{{ $mensagem->email }}?subject=Re: {{ ucfirst($mensagem->subject) }} — AMIS"
+            <a href="mailto:{{ $mensagem->email }}?subject={{ rawurlencode('Re: ' . $mensagem->subject_label . ' — AMIS') }}"
                class="inline-flex items-center gap-2 bg-[#0f2640] hover:bg-[#1a3a5c] text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
