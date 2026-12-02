@@ -63,23 +63,29 @@
     <main>{{ $slot }}</main>
 
     <footer class="border-t border-slate-200 bg-white">
-        <div class="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
-            <div>
+        <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+            <div class="max-w-2xl">
                 <img src="/img/logo-amis.svg" alt="AMIS" width="126" height="48" class="h-12 w-auto">
-                <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">{{ __('nav.footer_desc') }}</p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">{{ __('nav.footer_desc') }}</p>
             </div>
-            <div>
-                <h2 class="font-semibold text-[#1a3a5c]">{{ __('nav.footer_services') }}</h2>
-                <div class="mt-3 flex flex-col gap-2 text-sm text-slate-600">
-                    <a href="{{ route('services') }}#areas" class="hover:underline">{{ __('nav.tech_consulting') }}</a>
-                    <a href="{{ route('fornecedores') }}" class="hover:underline">{{ __('nav.suppliers_network') }}</a>
-                    <a href="{{ route('about') }}" class="hover:underline">{{ __('nav.about_amis') }}</a>
+
+            <div class="mt-8 grid grid-cols-1 gap-8 border-t border-slate-200 pt-7 sm:grid-cols-2 sm:gap-12">
+                <div>
+                    <h2 class="font-semibold text-[#1a3a5c]">{{ __('nav.footer_services') }}</h2>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-600">
+                        <li><a href="{{ route('services') }}#areas" class="hover:text-[#1a3a5c] hover:underline">{{ __('nav.tech_consulting') }}</a></li>
+                        <li><a href="{{ route('fornecedores') }}" class="hover:text-[#1a3a5c] hover:underline">{{ __('nav.suppliers_network') }}</a></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-[#1a3a5c] hover:underline">{{ __('nav.about_amis') }}</a></li>
+                    </ul>
                 </div>
-            </div>
-            <div>
-                <h2 class="font-semibold text-[#1a3a5c]">{{ __('nav.footer_contact') }}</h2>
-                <p class="mt-3 text-sm text-slate-600">Luanda, Angola</p>
-                <a href="mailto:info@amis.ao" class="mt-2 inline-block text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">info@amis.ao</a>
+                <div>
+                    <h2 class="font-semibold text-[#1a3a5c]">{{ __('nav.footer_contact') }}</h2>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-600">
+                        <li>Luanda, Angola</li>
+                        <li><a href="mailto:info@amis.ao" class="text-[#1a3a5c] hover:underline">info@amis.ao</a></li>
+                        <li><a href="{{ route('contact') }}" class="text-[#1a3a5c] hover:underline">{{ __('nav.contact') }}</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
         <div class="border-t border-slate-100 px-4 py-5 text-center text-xs text-slate-500">© {{ date('Y') }} Angola Mining Innovation & Solutions. {{ __('nav.all_rights') }}</div>
