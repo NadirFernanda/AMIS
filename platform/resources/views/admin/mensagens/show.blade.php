@@ -14,6 +14,13 @@
         </div>
     </div>
 
+    @if(session('success'))
+    <div class="mb-6 max-w-3xl rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">{{ session('success') }}</div>
+    @endif
+    @if(session('error'))
+    <div class="mb-6 max-w-3xl rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ session('error') }}</div>
+    @endif
+
     <div class="max-w-3xl space-y-6">
         {{-- Remetente --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-6">
@@ -60,9 +67,30 @@
             <div class="bg-slate-50 rounded-xl p-5 text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">{{ $mensagem->message }}</div>
         </div>
 
+        <section id="responder" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 class="font-semibold text-[#0f2640]">Responder por Email</h2>
+            <p class="mt-1 text-sm text-slate-500">Para: {{ $mensagem->email }}</p>
+            @if(!in_array(config('mail.default'), ['smtp', 'resend'], true))
+            <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                O envio de e-mail ainda não está configurado no servidor. Configure o Resend antes de responder pelo painel.
+            </p>
+            @else
+            <form method="POST" action="{{ route('admin.mensagens.responder', $mensagem) }}" class="mt-5 space-y-4">
+                @csrf
+                <div>
+                    <label for="resposta" class="mb-2 block text-sm font-semibold text-slate-700">A sua resposta</label>
+                    <textarea id="resposta" name="resposta" rows="7" required minlength="5" maxlength="10000"
+                              class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:border-[#0f2640] focus:outline-none focus:ring-2 focus:ring-[#0f2640]/20">{{ old('resposta') }}</textarea>
+                    @error('resposta')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                </div>
+                <button type="submit" class="rounded-xl bg-[#0f2640] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c]">Enviar Resposta</button>
+            </form>
+            @endif
+        </section>
+
         {{-- Acções --}}
         <div class="flex items-center gap-3">
-            <a href="mailto:{{ $mensagem->email }}?subject={{ rawurlencode('Re: ' . $mensagem->subject_label . ' — AMIS') }}"
+            <a href="#responder"
                class="inline-flex items-center gap-2 bg-[#0f2640] hover:bg-[#1a3a5c] text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>

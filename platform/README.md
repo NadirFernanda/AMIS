@@ -36,7 +36,7 @@ Conteúdo é multi-idioma (**PT / EN / FR**) — os modelos guardam colunas `_en
 
 ## E-mail com Resend
 
-Os formulários de contacto e o questionário técnico guardam sempre os pedidos em `/admin/mensagens`. Quando `MAIL_NOTIFICATION_ADDRESS` está configurado, enviam também um aviso à equipa. Se o envio falhar, o pedido continua no painel e o erro fica no log do Laravel.
+Os formulários de contacto e o questionário técnico guardam sempre os pedidos em `/admin/mensagens`. Quando `MAIL_NOTIFICATION_ADDRESS` está configurado, enviam também um aviso à equipa. Se o envio falhar, o pedido continua no painel e o erro fica no log do Laravel. O painel permite responder ao remetente por e-mail quando `MAIL_MAILER` está configurado como `smtp` ou `resend`; com o mailer `log`, o formulário de resposta fica indisponível.
 
 Para usar Resend, verificar primeiro o domínio remetente na conta Resend e adicionar no DNS os registos indicados para envio. Para receber mensagens em `info@amis.ao`, criar uma Inbox no Resend e configurar a receção no DNS; confirmar os registos MX existentes antes de os alterar. O endereço mostrado no site só deve ser usado depois de confirmar que recebe mensagens.
 
@@ -49,7 +49,7 @@ MAIL_HOST=smtp.resend.com
 MAIL_PORT=587
 MAIL_USERNAME=resend
 MAIL_PASSWORD=chave_api_resend
-MAIL_FROM_ADDRESS=notificacoes@amis.ao
+MAIL_FROM_ADDRESS=info@amis.ao
 MAIL_FROM_NAME=AMIS
 MAIL_NOTIFICATION_ADDRESS=info@amis.ao
 ```

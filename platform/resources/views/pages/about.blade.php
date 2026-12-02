@@ -76,7 +76,7 @@
                         <div class="text-xs font-bold uppercase tracking-widest mb-1" style="color: {{ $cor }};">{{ $m->cargo }}</div>
                         <h3 class="text-2xl font-extrabold text-[#1a3a5c] mb-1">{{ $m->nome }}</h3>
                         @if($m->especializacao)<p class="text-sm font-medium mb-4" style="color: {{ $cor }};">{{ $m->especializacao }}</p>@endif
-                        @if($m->bio)<p class="text-slate-500 text-sm leading-relaxed mb-6">{{ Str::limit($m->bio, 160) }}</p>@endif
+                        @if($m->bio)<p class="text-slate-500 text-sm leading-relaxed mb-6">{{ $m->bio }}</p>@endif
                         @if(count($tags))
                         <div class="flex flex-wrap gap-2 mb-6">
                             @foreach($tags as $tag)

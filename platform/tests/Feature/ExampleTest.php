@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\AboutContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -41,5 +42,15 @@ class ExampleTest extends TestCase
             ->assertSee('Ainda não publicámos projectos concluídos')
             ->assertDontSee('Projecto Ainda Não Concluído');
         $this->post('/fornecedores/1/pedido')->assertNotFound();
+    }
+
+    public function test_luis_experience_appears_on_about_and_profile_pages(): void
+    {
+        $this->seed(AboutContentSeeder::class);
+
+        $this->get('/sobre')->assertOk()
+            ->assertSee('PHOSAGRO, KNAUF, ELEMET e METALINVEST');
+        $this->get('/fundadores/puto-luis')->assertOk()
+            ->assertSee('PHOSAGRO, KNAUF, ELEMET e METALINVEST');
     }
 }
