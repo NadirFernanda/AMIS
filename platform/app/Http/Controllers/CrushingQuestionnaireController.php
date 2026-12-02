@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mensagem;
+use App\Support\NewMessageNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -15,7 +16,7 @@ class CrushingQuestionnaireController extends Controller
         return view('pages.crushing-questionnaire');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, NewMessageNotifier $notifier): RedirectResponse
     {
         $validated = $request->validate([
             'company' => ['required', 'string', 'max:100'],
@@ -86,13 +87,15 @@ class CrushingQuestionnaireController extends Controller
             }
         }
 
-        Mensagem::create([
+        $mensagem = Mensagem::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'empresa' => $validated['company'],
             'subject' => 'britagem_crivagem',
             'message' => implode("\n\n", $lines),
         ]);
+
+        $notifier->send($mensagem);
 
         return redirect()->route('questionnaire.crushing')
             ->with('success', __('questionnaire.success'));

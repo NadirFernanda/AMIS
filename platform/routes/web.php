@@ -21,11 +21,9 @@ Route::get('/servicos', [PublicController::class, 'services'])->name('services')
 Route::get('/questionario-britagem-crivagem', [CrushingQuestionnaireController::class, 'create'])->name('questionnaire.crushing');
 Route::post('/questionario-britagem-crivagem', [CrushingQuestionnaireController::class, 'store'])
      ->name('questionnaire.crushing.store')->middleware('throttle:3,1');
-Route::get('/fornecedores', [PublicController::class, 'fornecedores'])->name('fornecedores');
-Route::post('/fornecedores/{fornecedor}/pedido', [PublicController::class, 'pedirIntroducaoFornecedor'])
-     ->name('fornecedores.pedido')->middleware('throttle:5,1');
+Route::redirect('/fornecedores', '/contacto')->name('fornecedores');
 Route::get('/sobre', [PublicController::class, 'about'])->name('about');
-Route::get('/projectos', [PublicController::class, 'projects'])->name('projects');
+Route::redirect('/projectos', '/servicos')->name('projects');
 Route::get('/contacto', [PublicController::class, 'contact'])->name('contact');
 Route::post('/contacto', [PublicController::class, 'sendContact'])->name('contact.send')->middleware('throttle:3,1');
 Route::get('/fundadores/{slug}', [PublicController::class, 'fundador'])->name('fundador');

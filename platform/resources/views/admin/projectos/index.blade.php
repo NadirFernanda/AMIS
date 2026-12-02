@@ -4,7 +4,7 @@
     <div class="flex items-center justify-between mb-8">
         <div>
             <h1 class="text-2xl font-extrabold text-[#0f2640]">Projectos</h1>
-            <p class="text-slate-500 text-sm mt-1">Portfólio de projectos exibido no site.</p>
+            <p class="text-slate-500 text-sm mt-1">Registos internos da equipa AMIS. Os projectos não são exibidos no site público.</p>
         </div>
         <a href="{{ route('admin.projectos.create') }}"
            class="inline-flex items-center gap-2 bg-[#0f2640] hover:bg-[#1a3a5c] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">

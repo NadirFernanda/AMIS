@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NewMessageNotification;
 use Tests\TestCase;
 
 class CrushingQuestionnaireTest extends TestCase
@@ -11,6 +13,9 @@ class CrushingQuestionnaireTest extends TestCase
 
     public function test_a_company_can_submit_the_questionnaire_to_the_admin_inbox(): void
     {
+        config(['mail.notification_address' => 'info@amis.ao']);
+        Mail::fake();
+
         $this->get('/questionario-britagem-crivagem')
             ->assertOk()
             ->assertSee('name="capacity_t_h"', false);
@@ -38,6 +43,10 @@ class CrushingQuestionnaireTest extends TestCase
         $this->assertStringContainsString('Capacidade requerida (t/h): 150', $message);
         $this->assertStringContainsString('Tipo de projeto: Expansão da produção', $message);
         $this->assertStringContainsString('Frações pretendidas: 0–5 mm e 5–20 mm', $message);
+        Mail::assertSent(NewMessageNotification::class, fn ($mail) =>
+            $mail->mensagem->subject === 'britagem_crivagem'
+            && $mail->hasTo('info@amis.ao')
+        );
     }
 
     public function test_invalid_capacity_does_not_create_a_request(): void

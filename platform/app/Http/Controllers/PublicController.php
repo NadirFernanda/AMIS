@@ -3,11 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Membro;
-use App\Models\Equipamento;
-use App\Models\Fornecedor;
 use App\Models\Mensagem;
-use App\Models\Projecto;
-use App\Models\Testemunho;
+use App\Support\NewMessageNotifier;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -16,14 +13,8 @@ class PublicController extends Controller
 {
     public function home(): View
     {
-        $fornecedoresDestaque = Fornecedor::destaque()->limit(3)->get();
-        if ($fornecedoresDestaque->count() < 3) {
-            $fornecedoresDestaque = Fornecedor::ativos()->limit(3)->get();
-        }
-        $projectos    = Projecto::destaque()->limit(3)->get();
-        $testemunhos = Testemunho::ativos()->limit(3)->get();
         $equipaDestaque = Membro::ativos()->limit(2)->get();
-        return view('pages.home', compact('fornecedoresDestaque', 'projectos', 'testemunhos', 'equipaDestaque'));
+        return view('pages.home', compact('equipaDestaque'));
     }
 
     public function services(): View
@@ -31,52 +22,10 @@ class PublicController extends Controller
         return view('pages.services');
     }
 
-    public function fornecedores(Request $request): View
-    {
-        $categorias  = Equipamento::ativos()->get();
-        $categoriaId = $request->integer('categoria') ?: null;
-
-        $fornecedores = Fornecedor::ativos()
-            ->with('equipamentos')
-            ->when($categoriaId, fn ($q) => $q->whereHas('equipamentos', fn ($q2) => $q2->where('equipamentos.id', $categoriaId)))
-            ->get();
-
-        return view('pages.fornecedores', compact('categorias', 'fornecedores', 'categoriaId'));
-    }
-
-    public function pedirIntroducaoFornecedor(Request $request, Fornecedor $fornecedor): RedirectResponse
-    {
-        $validated = $request->validate([
-            'name'    => ['required', 'string', 'max:100'],
-            'email'   => ['required', 'email', 'max:100'],
-            'company' => ['nullable', 'string', 'max:100'],
-            'message' => ['required', 'string', 'min:10', 'max:2000'],
-        ]);
-
-        Mensagem::create([
-            'name'          => $validated['name'],
-            'email'         => $validated['email'],
-            'empresa'       => $validated['company'] ?? null,
-            'subject'       => 'equipamentos',
-            'message'       => "Pedido de introdução ao fornecedor \"{$fornecedor->nome_empresa}\":\n\n" . $validated['message'],
-            'fornecedor_id' => $fornecedor->id,
-        ]);
-
-        return redirect()->route('fornecedores')
-            ->with('success', 'Pedido enviado! A nossa equipa vai fazer a ponte com o fornecedor em breve.');
-    }
-
     public function about(): View
     {
         $equipa = Membro::ativos()->get();
         return view('pages.about', compact('equipa'));
-    }
-
-    public function projects(): View
-    {
-        $projectos    = Projecto::ativos()->get();
-        $testemunhos = Testemunho::ativos()->get();
-        return view('pages.projects', compact('projectos', 'testemunhos'));
     }
 
     public function fundador(string $slug): View
@@ -95,7 +44,7 @@ class PublicController extends Controller
         return view('pages.contact');
     }
 
-    public function sendContact(Request $request): RedirectResponse
+    public function sendContact(Request $request, NewMessageNotifier $notifier): RedirectResponse
     {
         $validated = $request->validate([
             'name'    => ['required', 'string', 'max:100'],
@@ -105,14 +54,15 @@ class PublicController extends Controller
             'message' => ['required', 'string', 'min:10', 'max:2000'],
         ]);
 
-        // TODO: enviar email via Mail::to(...) na fase de produção
-        Mensagem::create([
+        $mensagem = Mensagem::create([
             'name'    => $validated['name'],
             'email'   => $validated['email'],
             'empresa' => $validated['company'] ?? null,
             'subject' => $validated['subject'],
             'message' => $validated['message'],
         ]);
+
+        $notifier->send($mensagem);
 
         return redirect()->route('contact')->with('success', 'Mensagem recebida! Entraremos em contacto consigo.');
     }

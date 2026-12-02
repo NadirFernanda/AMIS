@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -14,6 +16,15 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertDontSee('Fornecedores em Destaque')
+            ->assertDontSee('Projectos em Destaque');
+    }
+
+    public function test_supplier_and_project_pages_redirect_to_current_services(): void
+    {
+        $this->get('/fornecedores')->assertRedirect('/contacto');
+        $this->get('/projectos')->assertRedirect('/servicos');
+        $this->post('/fornecedores/1/pedido')->assertNotFound();
     }
 }

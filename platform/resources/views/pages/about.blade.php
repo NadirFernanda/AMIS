@@ -117,7 +117,6 @@
             <p class="mt-3 max-w-2xl text-slate-600">{{ __('about.cta_desc') }}</p>
             <div class="mt-6 flex flex-wrap items-center gap-6">
                 <a href="{{ route('contact') }}" class="rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('about.cta_talk') }}</a>
-                <a href="{{ route('fornecedores') }}" class="text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">{{ __('about.cta_suppliers') }}</a>
             </div>
         </div>
     </section>

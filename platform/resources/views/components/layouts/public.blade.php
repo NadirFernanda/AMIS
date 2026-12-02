@@ -21,7 +21,6 @@
             <div class="hidden items-center gap-6 lg:flex">
                 @foreach([
                     ['home', __('nav.home')], ['services', __('nav.services')],
-                    ['fornecedores', __('nav.suppliers')], ['projects', __('nav.projects')],
                     ['about', __('nav.about')], ['contact', __('nav.contact')],
                 ] as [$routeName, $label])
                     <a href="{{ route($routeName) }}" class="text-sm font-medium transition-colors hover:text-[#1a3a5c] {{ request()->routeIs($routeName) ? 'text-[#1a3a5c] underline decoration-[#c9922a] decoration-2 underline-offset-8' : 'text-slate-600' }}">{{ $label }}</a>
@@ -45,7 +44,6 @@
             <div class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-4 sm:px-6">
                 @foreach([
                     ['home', __('nav.home')], ['services', __('nav.services')],
-                    ['fornecedores', __('nav.suppliers')], ['projects', __('nav.projects')],
                     ['about', __('nav.about')], ['contact', __('nav.contact')],
                 ] as [$routeName, $label])
                     <a href="{{ route($routeName) }}" class="rounded-md px-2 py-2 text-sm text-slate-700 hover:bg-slate-50">{{ $label }}</a>
@@ -74,7 +72,6 @@
                     <h2 class="font-semibold text-[#1a3a5c]">{{ __('nav.footer_services') }}</h2>
                     <ul class="mt-3 space-y-2 text-sm text-slate-600">
                         <li><a href="{{ route('services') }}#areas" class="hover:text-[#1a3a5c] hover:underline">{{ __('nav.tech_consulting') }}</a></li>
-                        <li><a href="{{ route('fornecedores') }}" class="hover:text-[#1a3a5c] hover:underline">{{ __('nav.suppliers_network') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-[#1a3a5c] hover:underline">{{ __('nav.about_amis') }}</a></li>
                     </ul>
                 </div>
