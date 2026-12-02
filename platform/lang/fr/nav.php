@@ -7,6 +7,7 @@ return [
     'about'        => 'À propos',
     'contact'      => 'Contact',
     'client_area'  => 'Espace Client',
+    'admin_area'   => 'Panneau Admin',
     'language'     => 'Langue',
     'all_rights'   => 'Tous droits réservés.',
     'footer_desc'  => 'Nous fournissons des solutions technologiques et des conseils d\'excellence pour le secteur minier angolais, en promouvant l\'innovation, l\'efficacité et la durabilité.',

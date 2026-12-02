@@ -7,6 +7,7 @@ return [
     'about'        => 'About',
     'contact'      => 'Contact',
     'client_area'  => 'Client Area',
+    'admin_area'   => 'Admin Panel',
     'language'     => 'Language',
     'all_rights'   => 'All rights reserved.',
     'footer_desc'  => 'We provide technological solutions and consulting excellence for the Angolan mining sector, promoting innovation, efficiency and sustainability.',

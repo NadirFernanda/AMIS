@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Mensagem;
 
 class AdminController extends Controller
 {
@@ -14,6 +15,8 @@ class AdminController extends Controller
             'ativos'          => User::where('role', 'cliente')->where('status', 'ativo')->count(),
             'pendentes'       => User::where('role', 'cliente')->where('status', 'pendente')->count(),
             'inativos'        => User::where('role', 'cliente')->where('status', 'inativo')->count(),
+            'mensagens_total' => Mensagem::count(),
+            'mensagens_nao_lidas' => Mensagem::naoLidas()->count(),
         ];
 
         $recentes = User::where('role', 'cliente')

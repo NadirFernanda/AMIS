@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Testemunho;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 
 class ClienteController extends Controller
 {
-    public function dashboard(): View
+    public function dashboard(): View|RedirectResponse
     {
+        if (Auth::user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('cliente.dashboard', [
             'user'             => Auth::user(),
             'jaTestemunhou'    => Testemunho::where('nome', Auth::user()->name)
@@ -21,6 +26,7 @@ class ClienteController extends Controller
     public function storeTestemunho(Request $request)
     {
         $user = Auth::user();
+        abort_if($user->isAdmin(), 403);
 
         // Enforce one testimonial per user (same check as UI)
         if (Testemunho::where('nome', $user->name)->exists()) {

@@ -29,12 +29,16 @@
             </div>
 
             <div class="flex items-center gap-4">
+                @php
+                    $panelRoute = Auth::check() ? (Auth::user()->isAdmin() ? 'admin.dashboard' : 'cliente.dashboard') : 'login';
+                    $panelLabel = Auth::check() && Auth::user()->isAdmin() ? __('nav.admin_area') : __('nav.client_area');
+                @endphp
                 <div class="hidden items-center gap-2 text-xs font-semibold text-slate-500 sm:flex">
                     @foreach(['pt' => 'PT', 'en' => 'EN', 'fr' => 'FR'] as $code => $label)
                         <a href="{{ route('locale.switch', $code) }}" lang="{{ $code }}" class="hover:text-[#1a3a5c] {{ app()->getLocale() === $code ? 'text-[#1a3a5c] underline underline-offset-4' : '' }}">{{ $label }}</a>
                     @endforeach
                 </div>
-                <a href="{{ Auth::check() ? route('cliente.dashboard') : route('login') }}" class="hidden text-sm font-semibold text-[#1a3a5c] hover:underline md:inline">{{ __('nav.client_area') }}</a>
+                <a href="{{ route($panelRoute) }}" class="hidden text-sm font-semibold text-[#1a3a5c] hover:underline md:inline">{{ $panelLabel }}</a>
                 <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" aria-controls="mobile-navigation" class="rounded-md border border-slate-200 p-2 text-[#1a3a5c] lg:hidden">
                     <span class="sr-only">Menu</span>
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -50,7 +54,7 @@
                 ] as [$routeName, $label])
                     <a href="{{ route($routeName) }}" class="rounded-md px-2 py-2 text-sm text-slate-700 hover:bg-slate-50">{{ $label }}</a>
                 @endforeach
-                <a href="{{ Auth::check() ? route('cliente.dashboard') : route('login') }}" class="rounded-md px-2 py-2 text-sm font-semibold text-[#1a3a5c]">{{ __('nav.client_area') }}</a>
+                <a href="{{ route($panelRoute) }}" class="rounded-md px-2 py-2 text-sm font-semibold text-[#1a3a5c]">{{ $panelLabel }}</a>
                 <div class="flex gap-4 border-t border-slate-100 px-2 pt-3 text-sm sm:hidden">
                     @foreach(['pt' => 'PT', 'en' => 'EN', 'fr' => 'FR'] as $code => $label)
                         <a href="{{ route('locale.switch', $code) }}" lang="{{ $code }}" class="{{ app()->getLocale() === $code ? 'font-bold text-[#1a3a5c]' : 'text-slate-500' }}">{{ $label }}</a>

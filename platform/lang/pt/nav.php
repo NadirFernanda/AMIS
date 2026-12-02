@@ -7,6 +7,7 @@ return [
     'about'        => 'Sobre',
     'contact'      => 'Contacto',
     'client_area'  => 'Área Cliente',
+    'admin_area'   => 'Painel Admin',
     'language'     => 'Idioma',
     'all_rights'   => 'Todos os direitos reservados.',
     'footer_desc'  => 'Fornecemos soluções tecnológicas e consultoria de excelência para o sector mineiro angolano, promovendo inovação, eficiência e sustentabilidade.',

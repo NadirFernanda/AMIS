@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Models\Mensagem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -29,6 +30,18 @@ class CreateAdminTest extends TestCase
             'password' => 'UmaSenhaForte123!',
         ])->assertRedirect(route('admin.dashboard'));
 
+        Mensagem::create([
+            'name' => 'Cliente Exemplo',
+            'email' => 'cliente@example.com',
+            'subject' => 'consultoria',
+            'message' => 'Pedido de apoio para operação mineira.',
+        ]);
+
+        $this->get('/cliente/dashboard')->assertRedirect(route('admin.dashboard'));
+        $this->get('/')->assertOk()->assertSee('Painel Admin');
+        $this->get('/admin/dashboard')->assertOk()
+            ->assertSee('Pedidos recebidos pelo site')
+            ->assertSee('1 pedido · 1 por ler');
         $this->get('/admin/mensagens')->assertOk();
     }
 }

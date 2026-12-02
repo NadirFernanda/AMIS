@@ -1,6 +1,16 @@
 <x-layouts.admin>
     <x-slot name="title">Dashboard</x-slot>
 
+    <a href="{{ route('admin.mensagens.index') }}" class="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#c9922a]/30 bg-[#c9922a]/10 p-6 hover:bg-[#c9922a]/15">
+        <div>
+            <h1 class="text-lg font-bold text-[#1a3a5c]">Pedidos recebidos pelo site</h1>
+            <p class="mt-1 text-sm text-slate-600">Contactos e questionários técnicos aparecem em Mensagens.</p>
+        </div>
+        <div class="text-sm font-semibold text-[#1a3a5c]">
+            {{ $stats['mensagens_total'] }} {{ $stats['mensagens_total'] === 1 ? 'pedido' : 'pedidos' }} · {{ $stats['mensagens_nao_lidas'] }} por ler →
+        </div>
+    </a>
+
     {{-- Stat cards --}}
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
         @foreach([
