@@ -8,9 +8,9 @@ Para projetos de britagem e crivagem, o cliente pode preencher o questionário t
 
 ---
 
-## Cursos
+## Formações
 
-> ⏳ **Brevemente.** O módulo de cursos/formação não está disponível nesta versão da plataforma — foi removido do código actual. Os cursos serão disponibilizados brevemente, numa fase posterior do produto.
+A página pública `/formacoes` apresenta 64 cursos do catálogo institucional AMIS e seis propostas de tecnologia alinhadas com o perfil da cofundadora Fernanda. Os temas estão organizados por cinco áreas, com resumos, modalidades possíveis e programas práticos. O interessado pode pedir informações sobre um curso; o formulário de contacto abre com o assunto e o curso preenchidos, e o pedido fica em `/admin/mensagens`. Os programas, datas e condições de realização são definidos mediante proposta; esta página não anuncia turmas nem inscrições confirmadas.
 
 ---
 
@@ -20,6 +20,7 @@ Para projetos de britagem e crivagem, o cliente pode preencher o questionário t
 |---|---|---|
 | Home | `/` | — |
 | Serviços (Consultoria + categorias de Equipamento) | `/servicos` | `/admin/consultorias`, `/admin/equipamentos` |
+| Formações (catálogo e pedidos de informação) | `/formacoes` | `/admin/mensagens` |
 | Fornecedores (pedido sem lista pública) | `/fornecedores` | `/admin/fornecedores` |
 | Projectos (portfólio em preparação) | `/projectos` | `/admin/projectos` |
 | Sobre / Equipa | `/sobre`, `/fundadores/{slug}` | `/admin/equipa` |
@@ -31,6 +32,7 @@ Para projetos de britagem e crivagem, o cliente pode preencher o questionário t
 As páginas `/fornecedores` e `/projectos` estão disponíveis no site. A primeira explica o processo de intermediação e encaminha pedidos de equipamentos para o formulário de contacto, sem expor a identidade dos fornecedores. A segunda informa que ainda não há projectos concluídos para publicar; registos no painel não aparecem automaticamente no portfólio público.
 
 Conteúdo é multi-idioma (**PT / EN / FR**) — os modelos guardam colunas `_en` / `_fr` e o utilizador troca de idioma em `/locale/{lang}`.
+Na página de formações, os textos de navegação e apresentação estão traduzidos; os nomes e resumos dos cursos seguem o catálogo original em português.
 
 ---
 

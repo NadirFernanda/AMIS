@@ -25,6 +25,7 @@ class Mensagem extends Model
             'planeamento' => 'Planeamento de minas',
             'prospeccao' => 'Prospeção geológica',
             'britagem_crivagem' => 'Questionário: britagem e crivagem',
+            'formacao' => 'Formação profissional',
             'parceria' => 'Parceria',
             default => 'Outro assunto',
         };

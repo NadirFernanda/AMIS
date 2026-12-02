@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::post('/webhooks/resend', ResendWebhookController::class)->name('webhooks.resend');
 Route::get('/servicos', [PublicController::class, 'services'])->name('services');
+Route::get('/formacoes', [PublicController::class, 'training'])->name('training');
 Route::get('/questionario-britagem-crivagem', [CrushingQuestionnaireController::class, 'create'])->name('questionnaire.crushing');
 Route::post('/questionario-britagem-crivagem', [CrushingQuestionnaireController::class, 'store'])
     ->name('questionnaire.crushing.store')->middleware('throttle:3,1');
