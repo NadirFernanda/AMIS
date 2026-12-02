@@ -44,7 +44,7 @@ return [
     // About section
     'about_label'      => 'About AMIS',
     'about_title'      => 'Angolan Experts with a Global Vision',
-    'about_desc1'      => 'Founded by experts with international training — including engineering from Moscow University of Science and Technology (MISIS) and experience at PHOSAGRO — AMIS was born to be the bridge between global technological innovation and the real needs of the Angolan mining sector.',
+    'about_desc1'      => 'Founded by experts with international training - including engineering from Moscow University of Science and Technology (MISIS) and experience at PHOSAGRO, KNAUF, ELEMET and METALINVEST - AMIS was born to be the bridge between global technological innovation and the real needs of the Angolan mining sector.',
     'about_desc2'      => 'Our mission is clear: to make Angola and Southern Africa more competitive in the mining sector, through qualified professionals, efficient operations and cutting-edge technology.',
     'know_team'        => 'Meet the Team',
 

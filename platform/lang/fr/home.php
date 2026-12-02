@@ -44,7 +44,7 @@ return [
     // About section
     'about_label'      => 'À propos d\'AMIS',
     'about_title'      => 'Experts Angolais à Vision Mondiale',
-    'about_desc1'      => 'Fondée par des experts formés à l\'international — notamment en ingénierie à l\'Université des Sciences et Technologies de Moscou (MISIS) et avec une expérience chez PHOSAGRO — AMIS est née pour être le pont entre l\'innovation technologique mondiale et les besoins réels du secteur minier angolais.',
+    'about_desc1'      => 'Fondée par des experts formés à l\'international - notamment en ingénierie à l\'Université des Sciences et Technologies de Moscou (MISIS) et avec une expérience chez PHOSAGRO, KNAUF, ELEMET et METALINVEST - AMIS est née pour être le pont entre l\'innovation technologique mondiale et les besoins réels du secteur minier angolais.',
     'about_desc2'      => 'Notre mission est claire : rendre l\'Angola et l\'Afrique australe plus compétitifs dans le secteur minier, grâce à des professionnels qualifiés, des opérations efficaces et une technologie de pointe.',
     'know_team'        => 'Rencontrer l\'Équipe',
 
