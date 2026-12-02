@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -21,10 +22,24 @@ class ExampleTest extends TestCase
             ->assertDontSee('Projectos em Destaque');
     }
 
-    public function test_supplier_and_project_pages_redirect_to_current_services(): void
+    public function test_supplier_and_project_pages_explain_the_current_stage_without_exposing_records(): void
     {
-        $this->get('/fornecedores')->assertRedirect('/contacto');
-        $this->get('/projectos')->assertRedirect('/servicos');
+        DB::table('fornecedores')->insert([
+            'nome_empresa' => 'Fornecedor Confidencial',
+            'pais' => 'Angola',
+            'descricao' => 'Contacto interno da AMIS',
+        ]);
+        DB::table('projectos')->insert([
+            'titulo' => 'Projecto Ainda Não Concluído',
+            'descricao' => 'Registo interno da AMIS',
+        ]);
+
+        $this->get('/fornecedores')->assertOk()
+            ->assertSee('Apoio na procura de fornecedores')
+            ->assertDontSee('Fornecedor Confidencial');
+        $this->get('/projectos')->assertOk()
+            ->assertSee('Ainda não publicámos projectos concluídos')
+            ->assertDontSee('Projecto Ainda Não Concluído');
         $this->post('/fornecedores/1/pedido')->assertNotFound();
     }
 }

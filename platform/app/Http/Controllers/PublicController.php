@@ -22,6 +22,16 @@ class PublicController extends Controller
         return view('pages.services');
     }
 
+    public function suppliers(): View
+    {
+        return view('pages.fornecedores');
+    }
+
+    public function projects(): View
+    {
+        return view('pages.projects');
+    }
+
     public function about(): View
     {
         $equipa = Membro::ativos()->get();

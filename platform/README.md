@@ -20,15 +20,15 @@ Para projetos de britagem e crivagem, o cliente pode preencher o questionário t
 |---|---|---|
 | Home | `/` | — |
 | Serviços (Consultoria + categorias de Equipamento) | `/servicos` | `/admin/consultorias`, `/admin/equipamentos` |
-| Fornecedores (gestão interna) | — | `/admin/fornecedores` |
-| Projectos (gestão interna) | — | `/admin/projectos` |
+| Fornecedores (pedido sem lista pública) | `/fornecedores` | `/admin/fornecedores` |
+| Projectos (portfólio em preparação) | `/projectos` | `/admin/projectos` |
 | Sobre / Equipa | `/sobre`, `/fundadores/{slug}` | `/admin/equipa` |
 | Contacto | `/contacto` | `/admin/mensagens` |
 | Estatísticas (home) | — | `/admin/estatisticas` |
 | Testemunhos | — | `/admin/testemunhos` |
 | Área de Cliente (autenticada) | `/cliente/dashboard` | — |
 
-As antigas páginas `/fornecedores` e `/projectos` redirecionam, respetivamente, para contacto e serviços. Os pedidos de equipamentos chegam à equipa pelo formulário de contacto, sem expor a identidade dos fornecedores. O portfólio público fica oculto até haver projectos concluídos que possam ser publicados.
+As páginas `/fornecedores` e `/projectos` estão disponíveis no site. A primeira explica o processo de intermediação e encaminha pedidos de equipamentos para o formulário de contacto, sem expor a identidade dos fornecedores. A segunda informa que ainda não há projectos concluídos para publicar; registos no painel não aparecem automaticamente no portfólio público.
 
 Conteúdo é multi-idioma (**PT / EN / FR**) — os modelos guardam colunas `_en` / `_fr` e o utilizador troca de idioma em `/locale/{lang}`.
 

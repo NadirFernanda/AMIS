@@ -4,152 +4,29 @@
 
     <x-page-intro :eyebrow="__('projects.header_label')" :title="__('projects.header_title')" :description="__('projects.header_desc')" />
 
-    {{-- PROJETOS COM FILTRO --}}
-    <section class="py-12 bg-white" x-data="{ filtro: 'todos' }">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-
-            {{-- Filter tabs --}}
-            <div class="flex flex-wrap gap-3 justify-center mb-8">
-                @foreach(['todos' => __('projects.filter_all'), 'consultoria' => __('projects.filter_consulting'), 'formacao' => __('projects.filter_training'), 'equipamentos' => __('projects.filter_equipment')] as $val => $label)
-                <button @click="filtro = '{{ $val }}'"
-                        :class="filtro === '{{ $val }}'
-                            ? 'bg-[#1a3a5c] text-white shadow-md'
-                            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'"
-                        class="px-5 py-2 rounded-xl text-sm font-semibold transition-all">
-                    {{ $label }}
-                </button>
-                @endforeach
-            </div>
-
-            {{-- Projects grid --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @forelse($projectos as $p)
-                @php
-                    $tipoColors = ['consultoria' => '#1a3a5c', 'formacao' => '#c9922a', 'equipamentos' => '#0d8a7d'];
-                    $cor = $tipoColors[$p->tipo] ?? '#1a3a5c';
-                @endphp
-                <div x-show="filtro === 'todos' || filtro === '{{ $p->tipo }}'"
-                     x-transition:enter="transition ease-out duration-300"
-                     x-transition:enter-start="opacity-0 scale-95"
-                     x-transition:enter-end="opacity-100 scale-100"
-                     class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all group">
-
-                    {{-- Photo --}}
-                    <div class="relative h-48 overflow-hidden">
-                        @if($p->foto)
-                        <img src="/img/{{ $p->foto }}" alt="{{ $p->titulo }}"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        @else
-                        <div class="w-full h-full flex items-center justify-center" style="background-color: {{ $cor }}20;">
-                            <svg class="w-16 h-16 opacity-30" style="color: {{ $cor }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        @endif
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-
-                        {{-- Type badge --}}
-                        <div class="absolute top-4 left-4">
-                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-white"
-                                  style="background-color: {{ $cor }};">
-                                {{ $p->tipo_label }}
-                            </span>
-                        </div>
-
-                        {{-- Location --}}
-                        @if($p->local)
-                        <div class="absolute bottom-4 left-4 flex items-center gap-1.5 text-white text-xs font-medium">
-                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            {{ $p->local }}
-                        </div>
-                        @endif
-                    </div>
-
-                    {{-- Content --}}
-                    <div class="p-6">
-                        <h3 class="font-extrabold text-[#1a3a5c] text-lg leading-snug mb-3 group-hover:text-[#c9922a] transition-colors">{{ $p->titulo }}</h3>
-                        <p class="text-slate-500 text-sm leading-relaxed mb-5">{{ Str::limit($p->descricao, 140) }}</p>
-
-                        {{-- Result metric --}}
-                        @if($p->resultado)
-                        <div class="flex items-start gap-2.5 bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style="background-color: {{ $cor }}20;">
-                                <svg class="w-3.5 h-3.5" style="color: {{ $cor }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                                </svg>
-                            </div>
-                            <p class="text-xs font-semibold text-slate-600 leading-snug">{{ $p->resultado }}</p>
-                        </div>
-                        @endif
-                    </div>
-                </div>
-                @empty
-                <div class="col-span-3 py-20 text-center text-slate-400">
-                    <p>{{ __('projects.no_projects') }}</p>
-                </div>
-                @endforelse
+    <section class="bg-white py-12 sm:py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="max-w-3xl border-l-4 border-[#c9922a] pl-6">
+                <p class="text-sm font-semibold text-[#9a6b18]">{{ __('projects.status_label') }}</p>
+                <h2 class="mt-2 text-3xl font-semibold text-[#1a3a5c]">{{ __('projects.status_title') }}</h2>
+                <p class="mt-4 leading-relaxed text-slate-600">{{ __('projects.status_desc') }}</p>
             </div>
         </div>
     </section>
 
-    {{-- TESTEMUNHOS --}}
-    @if($testemunhos->count())
-    <section class="py-14 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8">
-                <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('projects.testimonials_label') }}</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a3a5c] mt-2">{{ __('projects.testimonials_title') }}</h2>
-                <p class="text-slate-500 mt-4 max-w-xl mx-auto">{{ __('projects.testimonials_desc') }}</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                @foreach($testemunhos as $d)
-                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition-shadow relative">
-                    {{-- Quote mark --}}
-                    <div class="absolute top-6 right-6 text-6xl font-serif text-[#1a3a5c]/10 leading-none select-none">"</div>
-
-                    {{-- Stars --}}
-                    <div class="flex gap-1 mb-5">
-                        @for($i = 0; $i < ($d->rating ?? 5); $i++)
-                        <svg class="w-4 h-4 text-[#c9922a]" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                        </svg>
-                        @endfor
-                    </div>
-
-                    <p class="text-slate-600 leading-relaxed text-sm italic mb-8">"{{ $d->texto }}"</p>
-
-                    <div class="flex items-center gap-3 pt-5 border-t border-slate-200">
-                        <div class="w-10 h-10 rounded-full bg-[#1a3a5c] flex items-center justify-center text-white text-sm font-extrabold shrink-0">
-                            {{ strtoupper(substr($d->nome, 0, 1)) }}
-                        </div>
-                        <div>
-                            <div class="font-bold text-[#1a3a5c] text-sm">{{ $d->nome }}</div>
-                            <div class="text-slate-400 text-xs">{{ $d->cargo }} · {{ $d->empresa }}</div>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
+    <section class="border-t border-slate-100 bg-white py-12 sm:py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <h2 class="text-3xl font-semibold text-[#1a3a5c]">{{ __('projects.areas_title') }}</h2>
+            <p class="mt-3 mb-6 max-w-3xl leading-relaxed text-slate-600">{{ __('projects.areas_desc') }}</p>
+            <x-mining-services />
         </div>
     </section>
-    @endif
 
-    {{-- CTA --}}
     <section class="border-t border-slate-200 bg-[#f8f7f4] py-10">
         <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('projects.cta_title') }}</h2>
             <p class="mt-3 max-w-2xl text-slate-600">{{ __('projects.cta_desc') }}</p>
-            <a href="{{ route('contact') }}"
-               class="mt-6 inline-flex items-center gap-2 rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">
-                {{ __('projects.cta_btn') }}
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-            </a>
+            <a href="{{ route('contact') }}" class="mt-6 inline-flex rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('projects.cta_btn') }}</a>
         </div>
     </section>
-
 </x-layouts.public>
