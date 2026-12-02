@@ -5,8 +5,8 @@
     <x-page-intro :eyebrow="__('contact.header_label')" :title="__('contact.header_title')" :description="__('contact.header_desc')" />
 
     {{-- CONTACT SECTION --}}
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-12">
+    <section class="py-12 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-5 gap-8">
 
             {{-- Contact info --}}
             <div class="lg:col-span-2 space-y-6">

@@ -9,10 +9,10 @@
 
     {{-- HERO --}}
     <div class="border-b border-slate-100 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
             {{-- Back --}}
             <a href="{{ route('about') }}#fundadores"
-               class="inline-flex items-center gap-2 text-[#9a6b18] hover:underline text-sm mb-10 group">
+               class="inline-flex items-center gap-2 text-[#9a6b18] hover:underline text-sm mb-6 group">
                 <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
@@ -48,9 +48,9 @@
     </div>
 
     {{-- CONTENT --}}
-    <section class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+    <section class="py-12 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                 {{-- Main bio --}}
                 <div class="lg:col-span-2">
@@ -131,8 +131,8 @@
     </section>
 
     {{-- OTHER FOUNDER --}}
-    <section class="py-16 bg-slate-50 border-t border-slate-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-12 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">Outros Fundadores</p>
             <a href="{{ route('about') }}#fundadores"
                class="inline-flex items-center gap-3 group text-[#1a3a5c] hover:text-[#c9922a] transition-colors font-semibold">

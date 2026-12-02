@@ -5,11 +5,11 @@
     <x-page-intro :eyebrow="__('projects.header_label')" :title="__('projects.header_title')" :description="__('projects.header_desc')" />
 
     {{-- PROJETOS COM FILTRO --}}
-    <section class="py-16 bg-white" x-data="{ filtro: 'todos' }">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-12 bg-white" x-data="{ filtro: 'todos' }">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
 
             {{-- Filter tabs --}}
-            <div class="flex flex-wrap gap-3 justify-center mb-14">
+            <div class="flex flex-wrap gap-3 justify-center mb-8">
                 @foreach(['todos' => __('projects.filter_all'), 'consultoria' => __('projects.filter_consulting'), 'formacao' => __('projects.filter_training'), 'equipamentos' => __('projects.filter_equipment')] as $val => $label)
                 <button @click="filtro = '{{ $val }}'"
                         :class="filtro === '{{ $val }}'
@@ -96,9 +96,9 @@
 
     {{-- TESTEMUNHOS --}}
     @if($testemunhos->count())
-    <section class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+    <section class="py-14 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
                 <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('projects.testimonials_label') }}</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a3a5c] mt-2">{{ __('projects.testimonials_title') }}</h2>
                 <p class="text-slate-500 mt-4 max-w-xl mx-auto">{{ __('projects.testimonials_desc') }}</p>
@@ -138,8 +138,8 @@
     @endif
 
     {{-- CTA --}}
-    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-10">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('projects.cta_title') }}</h2>
             <p class="mt-3 max-w-2xl text-slate-600">{{ __('projects.cta_desc') }}</p>
             <a href="{{ route('contact') }}"

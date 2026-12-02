@@ -5,9 +5,9 @@
     <x-page-intro :eyebrow="__('about.header_label')" :title="__('about.header_title')" :description="__('about.header_desc')" />
 
     {{-- MISSÃO / VISÃO / VALORES --}}
-    <section class="py-16 sm:py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+    <section class="py-12 sm:py-14 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                 @foreach([
                     [__('about.mission_label'), __('about.mission_desc1')],
                     [__('about.val_innov_title'), __('about.val_innov_desc')],
@@ -21,7 +21,7 @@
             </div>
 
             {{-- HISTÓRIA --}}
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div>
                     <span class="text-[#9a6b18] text-sm font-semibold">{{ __('about.mission_label') }}</span>
                     <h2 class="text-3xl font-semibold text-[#1a3a5c] mt-2 mb-6">{{ __('about.mission_title') }}</h2>
@@ -45,9 +45,9 @@
     </section>
 
     {{-- FUNDADORES --}}
-    <section id="fundadores" class="border-t border-slate-100 py-16 sm:py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+    <section id="fundadores" class="border-t border-slate-100 py-12 sm:py-14 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
                 <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('about.team_label') }}</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a3a5c] mt-2">{{ __('about.team_title') }}</h2>
                 <p class="text-slate-500 mt-4 max-w-xl mx-auto">{{ __('about.team_desc') }}</p>
@@ -105,8 +105,8 @@
         </div>
     </section>
 
-    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-10">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('about.cta_title') }}</h2>
             <p class="mt-3 max-w-2xl text-slate-600">{{ __('about.cta_desc') }}</p>
             <div class="mt-6 flex flex-wrap items-center gap-6">

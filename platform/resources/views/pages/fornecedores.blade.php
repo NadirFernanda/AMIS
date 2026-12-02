@@ -5,12 +5,12 @@
     <x-page-intro :eyebrow="__('suppliers.header_label')" :title="__('suppliers.header_title')" :description="__('suppliers.header_desc')" />
 
     {{-- FILTROS + LISTA --}}
-    <section class="bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="bg-white py-12 sm:py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
 
             {{-- Category filter chips --}}
             @if($categorias->count())
-            <div class="mb-10 flex flex-wrap gap-2">
+            <div class="mb-7 flex flex-wrap gap-2">
                 <a href="{{ route('fornecedores') }}"
                    class="rounded-full px-4 py-2 text-sm font-semibold transition-colors {{ !$categoriaId ? 'bg-[#102b47] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                     {{ __('suppliers.filter_all') }}
@@ -104,8 +104,8 @@
     </section>
 
     {{-- CTA --}}
-    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-10">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('suppliers.cta_title') }}</h2>
             <p class="mt-3 max-w-2xl text-slate-600">{{ __('suppliers.cta_desc') }}</p>
             <a href="{{ route('contact') }}"

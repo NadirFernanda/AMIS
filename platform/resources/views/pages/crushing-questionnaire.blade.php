@@ -2,7 +2,7 @@
     <x-slot name="title">{{ __('questionnaire.title') }}</x-slot>
     <x-slot name="description">{{ __('questionnaire.description') }}</x-slot>
 
-    <section class="border-b border-slate-100 bg-white py-14 sm:py-18">
+    <section class="border-b border-slate-100 bg-white py-10 sm:py-12">
         <div class="mx-auto max-w-4xl px-4 sm:px-6">
             <a href="{{ route('services') }}#areas" class="text-sm font-semibold text-[#9a6b18] hover:underline">← {{ __('questionnaire.back') }}</a>
             <h1 class="mt-5 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('questionnaire.title') }}</h1>
@@ -10,7 +10,7 @@
         </div>
     </section>
 
-    <section class="bg-white py-14 sm:py-20">
+    <section class="bg-white py-10 sm:py-12">
         <div class="mx-auto max-w-4xl px-4 sm:px-6">
             @if(session('success'))
                 <div role="status" class="mb-8 rounded-xl border border-teal-200 bg-teal-50 p-5 font-semibold text-teal-800">{{ session('success') }}</div>
@@ -24,7 +24,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('questionnaire.crushing.store') }}" class="space-y-8">
+            <form method="POST" action="{{ route('questionnaire.crushing.store') }}" class="space-y-5">
                 @csrf
                 <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
                     <h2 class="text-xl font-bold text-[#1a3a5c]">{{ __('questionnaire.section_contact') }}</h2>

@@ -1,43 +1,40 @@
 <x-layouts.public>
     <x-slot name="title">{{ __('nav.home') }}</x-slot>
 
-    <section class="bg-white py-14 sm:py-20">
-        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <section class="bg-white py-10 sm:py-14">
+        <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8">
             <div>
                 <p class="mb-4 text-sm font-semibold text-[#9a6b18]">{{ __('home.hero_badge') }}</p>
                 <h1 class="max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-[#1a3a5c] sm:text-5xl">
                     {{ __('home.hero_title_1') }} {{ __('home.hero_title_2') }} {{ __('home.hero_title_3') }}
                 </h1>
-                <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">{{ __('home.hero_desc') }}</p>
-                <div class="mt-8 flex flex-wrap items-center gap-5">
+                <p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">{{ __('home.hero_desc') }}</p>
+                <div class="mt-6 flex flex-wrap items-center gap-5">
                     <a href="{{ route('contact') }}" class="inline-flex rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_consulting') }}</a>
                     <a href="{{ route('services') }}" class="text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">{{ __('nav.services') }}</a>
                 </div>
             </div>
-            <img src="/img/2.jpeg" alt="{{ __('home.hero_badge') }}" class="h-72 w-full rounded-lg object-cover sm:h-96">
+            <img src="/img/2.jpeg" alt="{{ __('home.hero_badge') }}" class="h-64 w-full rounded-lg object-cover sm:h-80">
         </div>
     </section>
 
     {{-- SERVIÇOS --}}
-    <section class="border-t border-slate-100 bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="mb-12 max-w-3xl">
+    <section class="border-t border-slate-100 bg-white py-12 sm:py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="mb-8 max-w-3xl">
                 <span class="text-sm font-semibold text-[#9a6b18]">{{ __('home.services_label') }}</span>
                 <h2 class="mt-2 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('home.services_title') }}</h2>
                 <p class="mt-4 leading-relaxed text-slate-600">{{ __('home.services_desc') }}</p>
             </div>
             <x-mining-services />
-            <div class="mt-10">
-                <a href="{{ route('contact') }}" class="inline-flex rounded-xl bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_consulting') }}</a>
-            </div>
         </div>
     </section>
 
     {{-- FORNECEDORES EM DESTAQUE --}}
     @if($fornecedoresDestaque->isNotEmpty())
-    <section class="py-24 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+    <section class="py-14 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
                 <div>
                     <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('home.suppliers_label') }}</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a3a5c] mt-2">{{ __('home.suppliers_title') }}</h2>
@@ -81,9 +78,9 @@
 
     {{-- PROJETOS EM DESTAQUE --}}
     @if($projectos->count())
-    <section class="py-24 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+    <section class="py-14 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
                 <div>
                     <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">Portfólio</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a3a5c] mt-1">Projectos em Destaque</h2>
@@ -149,8 +146,8 @@
     </section>
     @endif
 
-    <section class="border-t border-slate-100 bg-white py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+    <section class="border-t border-slate-100 bg-white py-12 sm:py-14">
+        <div class="mx-auto grid max-w-5xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
             <div>
                 <p class="text-sm font-semibold text-[#9a6b18]">{{ __('home.about_label') }}</p>
                 <h2 class="mt-2 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('home.about_title') }}</h2>
@@ -174,8 +171,8 @@
         </div>
     </section>
 
-    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14 sm:py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-10 sm:py-12">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('home.cta_section_title') }}</h2>
             <p class="mt-3 max-w-2xl text-slate-600">{{ __('home.cta_section_desc') }}</p>
             <a href="{{ route('contact') }}" class="mt-6 inline-flex rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_contact') }}</a>

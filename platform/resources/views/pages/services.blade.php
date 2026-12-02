@@ -7,15 +7,15 @@
         <a href="#areas" class="inline-flex items-center text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">{{ __('services.explore_btn') }}</a>
     </x-page-intro>
 
-    <section id="areas" class="scroll-mt-20 bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="mb-12 max-w-3xl">
+    <section id="areas" class="scroll-mt-20 bg-white py-12 sm:py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="mb-8 max-w-3xl">
                 <span class="text-sm font-semibold text-[#9a6b18]">{{ __('services.all_services_label') }}</span>
                 <h2 class="mt-2 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('services.all_services_title') }}</h2>
                 <p class="mt-4 leading-relaxed text-slate-600">{{ __('services.all_services_desc') }}</p>
             </div>
             <x-mining-services />
-            <div class="mt-10 border-t border-slate-200 pt-8">
+            <div class="mt-7 border-t border-slate-200 pt-6">
                 <h3 class="text-xl font-semibold text-[#1a3a5c]">{{ __('services.questionnaire_title') }}</h3>
                 <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{{ __('services.questionnaire_desc') }}</p>
                 <div class="mt-5 flex flex-wrap items-center gap-4">
@@ -28,10 +28,10 @@
         </div>
     </section>
 
-    <section class="border-t border-slate-100 bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="border-t border-slate-100 bg-white py-12 sm:py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-3xl font-semibold text-[#1a3a5c]">{{ __('services.process_title') }}</h2>
-            <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <div class="mt-7 grid gap-6 md:grid-cols-3">
                 @foreach(__('services.process_steps') as $index => $step)
                 <div class="border-t-2 border-[#c9922a] pt-5">
                     <span class="text-sm font-semibold text-[#9a6b18]">0{{ $index + 1 }}</span>
@@ -43,8 +43,8 @@
         </div>
     </section>
 
-    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-10">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('services.cta_title') }}</h2>
             <p class="mt-3 text-slate-600">{{ __('services.cta_desc') }}</p>
             <a href="{{ route('contact') }}" class="mt-6 inline-flex rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('services.cta_btn') }}</a>
