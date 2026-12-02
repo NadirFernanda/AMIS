@@ -8,18 +8,14 @@
         </div>
         <a href="{{ route('admin.fornecedores.create') }}"
            class="inline-flex items-center gap-2 bg-[#0f2640] hover:bg-[#1a3a5c] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
             Novo Fornecedor
         </a>
     </div>
 
     @if(session('success'))
     <div class="mb-6 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-        </svg>
+        <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         {{ session('success') }}
     </div>
     @endif
@@ -73,9 +69,7 @@
         </div>
         @empty
         <div class="col-span-3 bg-white rounded-2xl border border-slate-200 py-16 text-center text-slate-400">
-            <svg class="w-12 h-12 mx-auto mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4a4 4 0 014-4h10a4 4 0 014 4v4M12 13a4 4 0 100-8 4 4 0 000 8z"/>
-            </svg>
+            <i data-lucide="user-round" class="w-12 h-12 mx-auto mb-4 opacity-30" aria-hidden="true"></i>
             <p class="font-medium">Nenhum fornecedor registado.</p>
             <a href="{{ route('admin.fornecedores.create') }}" class="mt-2 inline-block text-[#c9922a] hover:underline text-sm">Adicionar primeiro fornecedor</a>
         </div>

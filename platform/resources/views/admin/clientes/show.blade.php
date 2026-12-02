@@ -3,9 +3,7 @@
 
     <div class="mb-6">
         <a href="{{ route('admin.clientes.index') }}" class="text-sm text-slate-500 hover:text-[#1a3a5c] flex items-center gap-1.5 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-            </svg>
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
             Voltar à lista
         </a>
     </div>
@@ -31,9 +29,7 @@
             <div class="mt-6 w-full space-y-2">
                 <a href="{{ route('admin.clientes.edit', $cliente) }}"
                    class="w-full flex items-center justify-center gap-2 bg-[#1a3a5c] hover:bg-[#0f2640] text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                    </svg>
+                    <i data-lucide="square-pen" class="w-4 h-4" aria-hidden="true"></i>
                     Editar Dados
                 </a>
 
@@ -41,9 +37,7 @@
                     @csrf @method('PATCH')
                     <button type="submit"
                         class="w-full flex items-center justify-center gap-2 border border-slate-200 hover:bg-slate-50 text-slate-600 text-sm font-semibold py-2.5 rounded-xl transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-                        </svg>
+                        <i data-lucide="arrow-right-left" class="w-4 h-4" aria-hidden="true"></i>
                         {{ $cliente->status === 'ativo' ? 'Desativar Conta' : 'Ativar Conta' }}
                     </button>
                 </form>
@@ -53,9 +47,7 @@
                     @csrf @method('DELETE')
                     <button type="submit"
                         class="w-full flex items-center justify-center gap-2 border border-red-200 hover:bg-red-50 text-red-500 text-sm font-semibold py-2.5 rounded-xl transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                        </svg>
+                        <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
                         Eliminar Cliente
                     </button>
                 </form>

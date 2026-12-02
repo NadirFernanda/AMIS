@@ -1,106 +1,98 @@
 <x-layouts.admin>
-    <x-slot name="title">Dashboard</x-slot>
+    <x-slot name="title">Visão geral</x-slot>
 
-    <a href="{{ route('admin.mensagens.index') }}" class="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#c9922a]/30 bg-[#c9922a]/10 p-6 hover:bg-[#c9922a]/15">
-        <div>
-            <h1 class="text-lg font-bold text-[#1a3a5c]">Pedidos recebidos pelo site</h1>
-            <p class="mt-1 text-sm text-slate-600">Contactos e questionários técnicos aparecem em Mensagens.</p>
-        </div>
-        <div class="text-sm font-semibold text-[#1a3a5c]">
-            {{ $stats['mensagens_total'] }} {{ $stats['mensagens_total'] === 1 ? 'pedido' : 'pedidos' }} · {{ $stats['mensagens_nao_lidas'] }} por ler →
-        </div>
-    </a>
-
-    {{-- Stat cards --}}
-    <div class="grid grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-        @foreach([
-            ['Total Clientes',   $stats['total_clientes'], 'bg-[#1a3a5c]',  '#1a3a5c', 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'],
-            ['Ativos',           $stats['ativos'],          'bg-emerald-600', '#059669', 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
-            ['Pendentes',        $stats['pendentes'],       'bg-[#c9922a]',   '#c9922a', 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
-            ['Inativos',         $stats['inativos'],        'bg-slate-500',   '#64748b', 'M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636'],
-        ] as [$label, $value, $bg, $color, $icon])
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex items-center gap-4 hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background-color: {{ $color }}18">
-                <svg class="w-6 h-6" style="color: {{ $color }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/>
-                </svg>
-            </div>
+    <div class="mx-auto max-w-6xl">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-                <div class="text-2xl font-extrabold text-[#0f2640]">{{ $value }}</div>
-                <div class="text-slate-500 text-xs">{{ $label }}</div>
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#9a6b18]">Painel administrativo</p>
+                <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#1a3a5c]">Visão geral</h1>
+                <p class="mt-2 text-sm text-slate-600">Clientes e pedidos registados na plataforma AMIS.</p>
             </div>
+            <time class="text-sm font-semibold text-slate-500" datetime="{{ now()->toDateString() }}">{{ now()->format('d/m/Y') }}</time>
         </div>
-        @endforeach
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        {{-- Clientes recentes --}}
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 overflow-hidden">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-                <h2 class="text-sm font-bold text-[#0f2640]">Clientes Recentes</h2>
-                <a href="{{ route('admin.clientes.index') }}" class="text-xs text-[#c9922a] font-semibold hover:underline">
-                    Ver todos →
-                </a>
+        <a href="{{ route('admin.mensagens.index') }}" class="group flex flex-col gap-5 bg-[#102b46] px-6 py-6 text-white sm:flex-row sm:items-end sm:justify-between sm:px-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-white/60">Caixa de entrada</p>
+                <h2 class="mt-2 text-xl font-semibold">Pedidos recebidos pelo site</h2>
+                <p class="mt-2 max-w-xl text-sm text-white/75">Pedidos de contacto, questionários e respostas por e-mail num só lugar.</p>
             </div>
-            @if($recentes->isEmpty())
-            <div class="px-6 py-10 text-center text-slate-400 text-sm">Ainda não há clientes registados.</div>
-            @else
-            <ul class="divide-y divide-slate-100">
-                @foreach($recentes as $cliente)
-                <li class="flex items-center gap-4 px-6 py-3.5 hover:bg-slate-50 transition-colors">
-                    <div class="w-9 h-9 rounded-full bg-[#1a3a5c]/10 flex items-center justify-center shrink-0">
-                        <span class="text-[#1a3a5c] font-bold text-sm">{{ strtoupper(substr($cliente->name, 0, 1)) }}</span>
+            <div class="flex items-center gap-5">
+                <div class="text-right">
+                    <p class="text-3xl font-semibold tabular-nums">{{ $stats['mensagens_nao_lidas'] }}</p>
+                    <p class="text-xs text-white/65">por ler</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"></i>
+            </div>
+        </a>
+
+        <div class="mt-5 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-3">
+            @foreach([
+                ['Clientes', $stats['total_clientes'], 'users-round'],
+                ['Contas pendentes', $stats['pendentes'], 'clock-3'],
+                ['Mensagens', $stats['mensagens_total'], 'mail'],
+            ] as [$label, $value, $icon])
+                <div class="bg-white px-6 py-5">
+                    <div class="flex items-center justify-between text-[#1a3a5c]">
+                        <p class="text-sm font-semibold">{{ $label }}</p>
+                        <i data-lucide="{{ $icon }}" class="h-5 w-5" aria-hidden="true"></i>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="text-sm font-semibold text-slate-700 truncate">{{ $cliente->name }}</div>
-                        <div class="text-xs text-slate-400 truncate">{{ $cliente->email }}</div>
-                    </div>
-                    <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold
-                        {{ $cliente->status === 'ativo' ? 'bg-emerald-100 text-emerald-700' :
-                           ($cliente->status === 'pendente' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-500') }}">
-                        {{ ucfirst($cliente->status) }}
-                    </span>
-                    <a href="{{ route('admin.clientes.show', $cliente) }}" class="text-slate-300 hover:text-[#1a3a5c] transition-colors shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                        </svg>
+                    <p class="mt-3 text-3xl font-semibold tabular-nums text-[#1a3a5c]">{{ $value }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="mt-8 grid gap-6 xl:grid-cols-2">
+            <section class="border border-slate-200 bg-white" aria-labelledby="recent-messages-title">
+                <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+                    <h2 id="recent-messages-title" class="text-base font-semibold text-[#1a3a5c]">Mensagens recentes</h2>
+                    <a href="{{ route('admin.mensagens.index') }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#1a3a5c] hover:underline">Ver todas <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+                </div>
+                @forelse($mensagensRecentes as $mensagem)
+                    <a href="{{ route('admin.mensagens.show', $mensagem) }}" class="flex items-center gap-4 border-b border-slate-100 px-6 py-4 last:border-0 hover:bg-slate-50">
+                        <span class="h-2 w-2 shrink-0 rounded-full {{ (!$mensagem->lida || $mensagem->has_unread_reply) ? 'bg-[#1a3a5c]' : 'bg-slate-300' }}" aria-hidden="true"></span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate text-sm font-semibold text-[#1a3a5c]">{{ $mensagem->name }}</span>
+                            <span class="block truncate text-xs text-slate-500">{{ $mensagem->subject_label }}</span>
+                        </span>
+                        <time class="shrink-0 text-xs text-slate-500">{{ ($mensagem->last_activity_at ?? $mensagem->created_at)->format('d/m') }}</time>
+                        <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-[#1a3a5c]" aria-hidden="true"></i>
                     </a>
-                </li>
-                @endforeach
-            </ul>
-            @endif
+                @empty
+                    <p class="px-6 py-10 text-sm text-slate-500">Ainda não há mensagens recebidas.</p>
+                @endforelse
+            </section>
+
+            <section class="border border-slate-200 bg-white" aria-labelledby="recent-clients-title">
+                <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+                    <h2 id="recent-clients-title" class="text-base font-semibold text-[#1a3a5c]">Clientes recentes</h2>
+                    <a href="{{ route('admin.clientes.index') }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#1a3a5c] hover:underline">Ver todos <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+                </div>
+                @forelse($recentes as $cliente)
+                    <a href="{{ route('admin.clientes.show', $cliente) }}" class="flex items-center gap-4 border-b border-slate-100 px-6 py-4 last:border-0 hover:bg-slate-50">
+                        <i data-lucide="circle-user-round" class="h-6 w-6 shrink-0 text-[#1a3a5c]" aria-hidden="true"></i>
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate text-sm font-semibold text-[#1a3a5c]">{{ $cliente->name }}</span>
+                            <span class="block truncate text-xs text-slate-500">{{ $cliente->email }}</span>
+                        </span>
+                        <span class="shrink-0 text-xs font-semibold text-slate-600">{{ ucfirst($cliente->status) }}</span>
+                        <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-[#1a3a5c]" aria-hidden="true"></i>
+                    </a>
+                @empty
+                    <p class="px-6 py-10 text-sm text-slate-500">Ainda não há clientes registados.</p>
+                @endforelse
+            </section>
         </div>
 
-        {{-- Acções rápidas --}}
-        <div class="bg-white rounded-2xl border border-slate-200 p-6">
-            <h2 class="text-sm font-bold text-[#0f2640] mb-5">Acções Rápidas</h2>
-            <div class="space-y-3">
-                <a href="{{ route('admin.clientes.create') }}"
-                   class="flex items-center gap-3 p-3.5 rounded-xl bg-[#1a3a5c] hover:bg-[#0f2640] text-white transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-                    </svg>
-                    <span class="text-sm font-semibold">Criar Novo Cliente</span>
-                </a>
-                <a href="{{ route('admin.clientes.index') }}?status=pendente"
-                   class="flex items-center gap-3 p-3.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors">
-                    <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <div>
-                        <div class="text-sm font-semibold text-amber-700">Pendentes de Ativação</div>
-                        <div class="text-xs text-amber-500">{{ $stats['pendentes'] }} clientes</div>
-                    </div>
-                </a>
-                <a href="{{ route('admin.clientes.index') }}"
-                   class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors">
-                    <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
-                    </svg>
-                    <span class="text-sm font-semibold text-slate-700">Ver Todos os Clientes</span>
-                </a>
-            </div>
+        <div class="mt-6 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
+            <a href="{{ route('admin.clientes.create') }}" class="inline-flex items-center gap-2 rounded-sm bg-[#1a3a5c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#102b46]">
+                <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
+                Criar cliente
+            </a>
+            <a href="{{ route('admin.clientes.index', ['status' => 'pendente']) }}" class="inline-flex items-center gap-2 rounded-sm border border-[#1a3a5c] px-4 py-2.5 text-sm font-semibold text-[#1a3a5c] hover:bg-white">
+                <i data-lucide="clock-3" class="h-4 w-4" aria-hidden="true"></i>
+                Ver contas pendentes
+            </a>
         </div>
     </div>
 </x-layouts.admin>

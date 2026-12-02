@@ -8,18 +8,14 @@
         </div>
         <a href="{{ route('admin.equipamentos.create') }}"
            class="inline-flex items-center gap-2 bg-[#0f2640] hover:bg-[#1a3a5c] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
             Nova Categoria
         </a>
     </div>
 
     @if(session('success'))
     <div class="mb-6 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-        </svg>
+        <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         {{ session('success') }}
     </div>
     @endif

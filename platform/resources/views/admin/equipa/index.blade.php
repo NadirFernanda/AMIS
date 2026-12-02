@@ -8,18 +8,14 @@
         </div>
         <a href="{{ route('admin.equipa.create') }}"
            class="inline-flex items-center gap-2 bg-[#0f2640] hover:bg-[#1a3a5c] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
             Novo Membro
         </a>
     </div>
 
     @if(session('success'))
     <div class="mb-6 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-        </svg>
+        <i data-lucide="check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         {{ session('success') }}
     </div>
     @endif
@@ -75,9 +71,7 @@
         </div>
         @empty
         <div class="col-span-3 bg-white rounded-2xl border border-slate-200 py-16 text-center text-slate-400">
-            <svg class="w-12 h-12 mx-auto mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
+            <i data-lucide="users-round" class="w-12 h-12 mx-auto mb-4 opacity-30" aria-hidden="true"></i>
             <p class="font-medium">Nenhum membro na equipa.</p>
             <a href="{{ route('admin.equipa.create') }}" class="mt-2 inline-block text-[#c9922a] hover:underline text-sm">Adicionar primeiro membro</a>
         </div>

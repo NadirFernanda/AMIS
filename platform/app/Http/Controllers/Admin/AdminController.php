@@ -24,6 +24,12 @@ class AdminController extends Controller
             ->take(5)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'recentes'));
+        $mensagensRecentes = Mensagem::query()
+            ->withExists(['emails as has_unread_reply' => fn ($query) => $query->where('direction', 'inbound')->whereNull('read_at')])
+            ->orderByRaw('COALESCE(last_activity_at, created_at) DESC')
+            ->take(5)
+            ->get();
+
+        return view('admin.dashboard', compact('stats', 'recentes', 'mensagensRecentes'));
     }
 }

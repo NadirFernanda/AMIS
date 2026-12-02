@@ -41,7 +41,8 @@ class CreateAdminTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Painel Admin');
         $this->get('/admin/dashboard')->assertOk()
             ->assertSee('Pedidos recebidos pelo site')
-            ->assertSee('1 pedido · 1 por ler');
+            ->assertSee('Cliente Exemplo')
+            ->assertSee('por ler');
         $this->get('/admin/mensagens')->assertOk();
     }
 }

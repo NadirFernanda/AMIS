@@ -1,182 +1,102 @@
 <!DOCTYPE html>
-<html lang="pt" class="scroll-smooth">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Área Cliente — AMIS</title>
+    <title>Entrar na plataforma — AMIS</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-100 font-sans text-slate-800 antialiased">
-
-    <div class="min-h-screen flex">
-
-        {{-- LEFT PANEL --}}
-        <div class="hidden lg:flex lg:w-1/2 xl:w-3/5 bg-[#1a3a5c] relative overflow-hidden flex-col justify-between p-12">
-            {{-- Background pattern --}}
-            <div class="absolute inset-0 opacity-10">
-                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <defs>
-                        <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
-                            <circle cx="2.5" cy="2.5" r="0.8" fill="white"/>
-                        </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#dots)"/>
-                </svg>
-            </div>
-            <div class="absolute top-1/3 right-0 w-80 h-80 bg-[#c9922a] opacity-10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-1/4 left-1/4 w-64 h-64 bg-[#0d8a7d] opacity-10 rounded-full blur-3xl"></div>
-
-            {{-- Logo --}}
-            <div class="relative">
-                <img src="/img/logo-amis-branco.svg" alt="AMIS" width="126" height="48" class="h-12 w-auto">
-            </div>
-
-            {{-- Center content --}}
-            <div class="relative">
-                <h1 class="text-4xl xl:text-5xl font-extrabold text-white leading-tight mb-6">
-                    Bem-vindo à<br>
-                    <span class="text-[#c9922a]">Área Cliente</span>
-                </h1>
-                <p class="text-slate-300 text-lg leading-relaxed mb-10 max-w-md">
-                    Aceda aos seus projectos, materiais de formação e comunique directamente com a nossa equipa de especialistas.
-                </p>
-                <div class="space-y-4">
-                    @foreach([
-                        ['Acompanhe o progresso dos seus projectos em tempo real', 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
-                        ['Encontre fornecedores de equipamento verificados', 'M3 21v-4a4 4 0 014-4h10a4 4 0 014 4v4M12 13a4 4 0 100-8 4 4 0 000 8z'],
-                        ['Suporte técnico dedicado 24h via chat', 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z'],
-                    ] as [$text, $icon])
-                    <div class="flex items-center gap-3 text-slate-300">
-                        <div class="w-7 h-7 bg-[#c9922a]/20 rounded-lg flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4 text-[#c9922a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/>
-                            </svg>
-                        </div>
-                        <span class="text-sm">{{ $text }}</span>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-
-            {{-- Footer --}}
-            <div class="relative">
-                <a href="{{ route('home') }}" class="text-slate-400 hover:text-white text-sm flex items-center gap-2 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                    </svg>
-                    Voltar ao site público
-                </a>
-            </div>
+<body class="min-h-screen bg-[#f7f6f2] font-sans text-[#1a3a5c] antialiased">
+    <header class="border-b border-[#1a3a5c]/15 bg-white">
+        <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
+            <a href="{{ route('home') }}" aria-label="AMIS — site público">
+                <img src="/img/logo-amis.svg" alt="AMIS" width="126" height="48" class="h-11 w-auto">
+            </a>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1a3a5c] hover:underline">
+                <i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>
+                <span class="hidden sm:inline">Voltar ao site</span>
+                <span class="sm:hidden">Site</span>
+            </a>
         </div>
+    </header>
 
-        {{-- RIGHT PANEL — Login form --}}
-        <div class="flex-1 flex flex-col items-center justify-center px-6 sm:px-10 py-12">
+    <main class="mx-auto grid min-h-[calc(100vh-10rem)] max-w-6xl items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-20 lg:py-20">
+        <section class="order-2 max-w-xl lg:order-1">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6b18]">AMIS / Plataforma</p>
+            <h1 class="mt-5 max-w-lg text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl">Um acesso para a equipa e os clientes.</h1>
+            <p class="mt-6 max-w-md text-lg leading-relaxed text-slate-600">Entre com o endereço associado à sua conta. A plataforma apresenta automaticamente a área correspondente ao seu perfil.</p>
 
-            {{-- Mobile logo --}}
-            <div class="lg:hidden flex items-center gap-3 mb-8">
-                <img src="/img/logo-amis.svg" alt="AMIS" width="126" height="48" class="h-12 w-auto">
-            </div>
-
-            <div class="w-full max-w-sm">
-                <div class="mb-8">
-                    <h2 class="text-2xl font-extrabold text-[#1a3a5c]">Entrar na sua conta</h2>
-                    <p class="text-slate-500 text-sm mt-1">Introduza as suas credenciais para continuar.</p>
+            <div class="mt-10 max-w-md border-t border-[#1a3a5c]/20">
+                <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-[#1a3a5c]/15 py-4 text-sm">
+                    <span class="font-bold text-[#1a3a5c]">Administração</span>
+                    <span class="text-slate-600">Pedidos, clientes e conteúdo do site.</span>
                 </div>
-
-                {{-- Errors --}}
-                @if($errors->any())
-                <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-start gap-3">
-                    <svg class="w-5 h-5 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <p class="text-red-600 text-sm">{{ $errors->first() }}</p>
-                </div>
-                @endif
-
-                <form method="POST" action="{{ route('login') }}" class="space-y-5">
-                    @csrf
-
-                    <div>
-                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                            Endereço de email
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
-                            </span>
-                            <input type="email" id="email" name="email" required autocomplete="email"
-                                value="{{ old('email') }}"
-                                class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-800
-                                       focus:outline-none focus:ring-2 focus:ring-[#1a3a5c]/30 focus:border-[#1a3a5c]
-                                       transition-all @error('email') border-red-300 bg-red-50 @enderror"
-                                placeholder="email@empresa.ao">
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="password" class="block text-sm font-semibold text-slate-700">
-                                Palavra-passe
-                            </label>
-                        </div>
-                        <div class="relative" x-data="{ show: false }">
-                            <span class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                                </svg>
-                            </span>
-                            <input :type="show ? 'text' : 'password'" id="password" name="password" required autocomplete="current-password"
-                                class="w-full pl-10 pr-11 py-3 border border-slate-200 rounded-xl text-sm text-slate-800
-                                       focus:outline-none focus:ring-2 focus:ring-[#1a3a5c]/30 focus:border-[#1a3a5c]
-                                       transition-all"
-                                placeholder="••••••••">
-                            <button type="button" @click="show = !show"
-                                class="absolute inset-y-0 right-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors">
-                                <svg x-show="!show" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                </svg>
-                                <svg x-show="show" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <input type="checkbox" id="remember" name="remember"
-                            class="w-4 h-4 rounded border-slate-300 text-[#1a3a5c] focus:ring-[#1a3a5c]/30 cursor-pointer">
-                        <label for="remember" class="text-sm text-slate-600 cursor-pointer select-none">
-                            Manter sessão iniciada
-                        </label>
-                    </div>
-
-                    <button type="submit"
-                        class="w-full bg-[#1a3a5c] hover:bg-[#0f2640] active:scale-[0.98] text-white font-bold py-3.5 rounded-xl
-                               transition-all text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#1a3a5c]/20">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
-                        </svg>
-                        Entrar
-                    </button>
-                </form>
-
-                <div class="mt-8 pt-6 border-t border-slate-200 text-center">
-                    <p class="text-slate-500 text-sm">
-                        Ainda não é cliente?
-                        <a href="{{ route('contact') }}?assunto=cliente" class="text-[#c9922a] font-semibold hover:underline">
-                            Fale connosco
-                        </a>
-                    </p>
+                <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-[#1a3a5c]/15 py-4 text-sm">
+                    <span class="font-bold text-[#1a3a5c]">Clientes</span>
+                    <span class="text-slate-600">Dados da conta e acesso aos serviços AMIS.</span>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
+        <section aria-labelledby="login-title" class="order-1 border border-[#1a3a5c]/15 bg-white p-6 sm:p-9 lg:order-2">
+            <div class="mb-7 border-b border-slate-200 pb-6">
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#9a6b18]">Acesso seguro</p>
+                <h2 id="login-title" class="mt-2 text-2xl font-semibold text-[#1a3a5c]">Entrar na plataforma</h2>
+                <p class="mt-1 text-sm text-slate-500">Use as credenciais da sua conta AMIS.</p>
+            </div>
+
+            @if($errors->any())
+                <div role="alert" class="mb-5 flex gap-3 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">
+                    <i data-lucide="circle-alert" class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                    <span>{{ $errors->first() }}</span>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                @csrf
+                <div>
+                    <label for="email" class="mb-2 block text-sm font-semibold text-[#1a3a5c]">Endereço de e-mail</label>
+                    <div class="relative">
+                        <i data-lucide="at-sign" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"></i>
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email" autofocus
+                            class="w-full rounded-md border border-slate-300 bg-white py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition focus:border-[#1a3a5c] focus:ring-2 focus:ring-[#1a3a5c]/15 @error('email') border-red-500 @enderror"
+                            placeholder="email@empresa.ao">
+                    </div>
+                </div>
+
+                <div x-data="{ show: false }">
+                    <label for="password" class="mb-2 block text-sm font-semibold text-[#1a3a5c]">Palavra-passe</label>
+                    <div class="relative">
+                        <i data-lucide="lock-keyhole" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"></i>
+                        <input id="password" name="password" :type="show ? 'text' : 'password'" required autocomplete="current-password"
+                            class="w-full rounded-md border border-slate-300 bg-white py-3 pl-10 pr-12 text-sm text-slate-900 outline-none transition focus:border-[#1a3a5c] focus:ring-2 focus:ring-[#1a3a5c]/15">
+                        <button type="button" @click="show = !show" :aria-label="show ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'"
+                            class="absolute inset-y-0 right-2 flex w-9 items-center justify-center text-slate-500 hover:text-[#1a3a5c]">
+                            <i data-lucide="eye" x-show="!show" class="h-4 w-4" aria-hidden="true"></i>
+                            <i data-lucide="eye-off" x-show="show" class="h-4 w-4" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+                    <input type="checkbox" name="remember" class="h-4 w-4 rounded border-slate-300 text-[#1a3a5c] focus:ring-[#1a3a5c]/20">
+                    Manter sessão iniciada
+                </label>
+
+                <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-md bg-[#1a3a5c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0f2640]">
+                    Entrar
+                    <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <p class="mt-7 border-t border-slate-200 pt-5 text-sm text-slate-600">Ainda não tem acesso? <a href="{{ route('contact') }}" class="font-semibold text-[#1a3a5c] underline underline-offset-4">Fale com a equipa AMIS</a>.</p>
+        </section>
+    </main>
+
+    <footer class="border-t border-[#1a3a5c]/10 px-5 py-5 text-center text-xs text-slate-500">© {{ date('Y') }} AMIS · Angola Mining Innovation &amp; Solutions</footer>
 </body>
 </html>

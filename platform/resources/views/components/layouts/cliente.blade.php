@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt" class="scroll-smooth">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,111 +7,76 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-100 font-sans text-slate-800 antialiased" x-data="{ sidebarOpen: false }">
+<body class="bg-[#f7f6f2] font-sans text-slate-800 antialiased" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+    @php
+        $nav = [
+            ['route' => 'cliente.dashboard', 'label' => 'A minha área', 'icon' => 'layout-dashboard'],
+            ['route' => 'services', 'label' => 'Serviços', 'icon' => 'briefcase-business'],
+            ['route' => 'training', 'label' => 'Formações', 'icon' => 'book-open'],
+            ['route' => 'contact', 'label' => 'Contacto', 'icon' => 'mail'],
+        ];
+    @endphp
 
-    {{-- SIDEBAR --}}
-    {{-- Mobile overlay --}}
-    <div x-show="sidebarOpen"
-         x-transition:enter="transition-opacity ease-linear duration-200"
-         x-transition:enter-start="opacity-0"
-         x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity ease-linear duration-200"
-         x-transition:leave-start="opacity-100"
-         x-transition:leave-end="opacity-0"
-         @click="sidebarOpen = false"
-         class="fixed inset-0 bg-black/50 z-20 lg:hidden"></div>
+    <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-20 bg-[#102b46]/50 lg:hidden"></div>
 
-    <aside class="fixed inset-y-0 left-0 z-30 w-64 bg-[#1a3a5c] flex flex-col transform transition-transform duration-200
-                  lg:translate-x-0"
-           :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
-
-        {{-- Logo --}}
-        <div class="flex items-center gap-3 px-6 py-5 border-b border-white/10">
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <img src="/img/logo-amis-branco.svg" alt="AMIS" width="105" height="40" class="h-10 w-auto">
+    <aside class="fixed inset-y-0 left-0 z-30 flex w-64 -translate-x-full flex-col border-r border-[#1a3a5c]/15 bg-white transition-transform duration-200 lg:translate-x-0"
+        :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'" aria-label="Navegação da área cliente">
+        <div class="border-b border-slate-200 px-6 py-5">
+            <a href="{{ route('home') }}" class="block" aria-label="AMIS — site público">
+                <img src="/img/logo-amis.svg" alt="AMIS" width="110" height="42" class="h-10 w-auto">
             </a>
-            <span class="border-l border-white/20 pl-3 text-xs text-slate-300">Cliente</span>
+            <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Área cliente</p>
         </div>
 
-        {{-- Nav --}}
-        <nav class="flex-1 px-3 py-6 overflow-y-auto">
-            <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-3 mb-3">Menu</p>
-            <ul class="space-y-1">
-                @foreach([
-                    ['route' => 'cliente.dashboard', 'label' => 'Dashboard', 'icon' => 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'],
-                    ['route' => 'services', 'label' => 'Serviços', 'icon' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
-                    ['route' => 'contact', 'label' => 'Suporte', 'icon' => 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z'],
-                ] as $item)
-                <li>
-                    <a href="{{ route($item['route']) }}"
-                       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors
-                              {{ request()->routeIs($item['route']) ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
-                        </svg>
-                        {{ $item['label'] }}
-                    </a>
-                </li>
+        <nav class="flex-1 px-3 py-6">
+            <p class="mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Navegação</p>
+            <ul class="space-y-0.5">
+                @foreach($nav as $item)
+                    @php $active = request()->routeIs($item['route']); @endphp
+                    <li>
+                        <a href="{{ route($item['route']) }}" @if($active) aria-current="page" @endif
+                            class="flex min-h-10 items-center gap-3 border-l-2 px-3 py-2 text-sm font-semibold transition-colors {{ $active ? 'border-[#c9922a] bg-[#1a3a5c]/5 text-[#1a3a5c]' : 'border-transparent text-slate-600 hover:bg-slate-50 hover:text-[#1a3a5c]' }}">
+                            <i data-lucide="{{ $item['icon'] }}" class="h-[18px] w-[18px]" aria-hidden="true"></i>
+                            {{ $item['label'] }}
+                        </a>
+                    </li>
                 @endforeach
             </ul>
         </nav>
 
-        {{-- User + logout --}}
-        <div class="px-4 py-4 border-t border-white/10">
-            <div class="flex items-center gap-3 mb-3 px-2">
-                <div class="w-9 h-9 bg-[#c9922a]/30 rounded-full flex items-center justify-center shrink-0">
-                    <span class="text-[#c9922a] font-bold text-sm">{{ strtoupper(substr(Auth::user()->name ?? 'C', 0, 1)) }}</span>
-                </div>
-                <div class="overflow-hidden">
-                    <div class="text-white text-sm font-semibold truncate">{{ Auth::user()->name ?? 'Cliente' }}</div>
-                    <div class="text-slate-400 text-xs truncate">{{ Auth::user()->email ?? '' }}</div>
-                </div>
-            </div>
-            <form method="POST" action="{{ route('logout') }}">
+        <div class="border-t border-slate-200 px-4 py-4">
+            <p class="truncate px-2 text-sm font-semibold text-[#1a3a5c]">{{ Auth::user()->name }}</p>
+            <p class="truncate px-2 text-xs text-slate-500">{{ Auth::user()->email }}</p>
+            <form method="POST" action="{{ route('logout') }}" class="mt-3">
                 @csrf
-                <button type="submit"
-                    class="w-full flex items-center gap-2 px-3 py-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-xl text-sm transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                    </svg>
-                    Terminar Sessão
+                <button type="submit" class="flex w-full items-center gap-2 px-2 py-2 text-sm font-semibold text-slate-600 hover:text-[#1a3a5c]">
+                    <i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>
+                    Terminar sessão
                 </button>
             </form>
         </div>
     </aside>
 
-    {{-- MAIN AREA --}}
-    <div class="lg:pl-64 min-h-screen flex flex-col">
-        {{-- Top bar --}}
-        <header class="sticky top-0 z-10 bg-white border-b border-slate-200 h-16 flex items-center justify-between px-4 sm:px-6">
-            <button @click="sidebarOpen = true" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
+    <div class="flex min-h-screen flex-col lg:pl-64">
+        <header class="sticky top-0 z-10 flex h-16 items-center gap-4 border-b border-[#1a3a5c]/15 bg-white px-5 sm:px-8">
+            <button type="button" @click="sidebarOpen = true" class="p-1 text-[#1a3a5c] lg:hidden" aria-label="Abrir menu">
+                <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
             </button>
-            <div class="flex items-center gap-2">
-                <span class="text-slate-400 text-sm hidden sm:block">Bem-vindo,</span>
-                <span class="text-slate-700 font-semibold text-sm">{{ Auth::user()->name ?? 'Cliente' }}</span>
+            <div class="min-w-0 flex-1">
+                <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">AMIS / Cliente</p>
+                <p class="truncate text-sm font-semibold text-[#1a3a5c]">{{ $title ?? 'A minha área' }}</p>
             </div>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('home') }}"
-                   class="text-slate-500 hover:text-[#1a3a5c] text-xs font-medium flex items-center gap-1 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                    </svg>
-                    Site público
-                </a>
-            </div>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1a3a5c] hover:underline">
+                <i data-lucide="external-link" class="h-4 w-4" aria-hidden="true"></i>
+                <span class="hidden sm:inline">Site público</span>
+                <span class="sm:hidden">Site</span>
+            </a>
         </header>
 
-        {{-- Page content --}}
-        <main class="flex-1 p-4 sm:p-6 lg:p-8">
-            {{ $slot }}
-        </main>
+        <main class="w-full flex-1 p-5 sm:p-8">{{ $slot }}</main>
     </div>
-
 </body>
 </html>
