@@ -11,6 +11,10 @@ return [
     'all_services_desc' => 'Each request is assessed according to the project stage, available data and intended outcome.',
     'cons_label' => 'Mining consultancy',
     'request_btn' => 'Describe your need',
+    'questionnaire_title' => 'Crushing and screening project?',
+    'questionnaire_desc' => 'After describing your needs, you can complete this technical questionnaire with details about the material, target product and required capacity. It applies specifically to crushing and screening. The PDF is in Portuguese.',
+    'questionnaire_download' => 'Download fillable questionnaire (PDF, PT)',
+    'questionnaire_send' => 'Save the completed PDF and email it to',
     'areas' => [
         'equipamentos' => ['title' => 'Equipment, maintenance and replacement', 'desc' => 'We assess equipment performance, maintenance needs, replacement options and the acquisition of new solutions.'],
         'tratamento' => ['title' => 'Mineral processing flowsheets', 'desc' => 'We study processing circuits and develop technical options to improve productivity and recovery.'],

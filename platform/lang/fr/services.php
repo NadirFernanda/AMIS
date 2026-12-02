@@ -11,6 +11,10 @@ return [
     'all_services_desc' => 'Chaque demande est évaluée selon la phase du projet, les données disponibles et le résultat souhaité.',
     'cons_label' => 'Conseil minier',
     'request_btn' => 'Présenter votre besoin',
+    'questionnaire_title' => 'Projet de concassage et de criblage ?',
+    'questionnaire_desc' => 'Après avoir décrit votre besoin, vous pouvez remplir ce questionnaire technique sur le matériau, le produit souhaité et la capacité requise. Il concerne uniquement le concassage et le criblage. Le PDF est en portugais.',
+    'questionnaire_download' => 'Télécharger le questionnaire remplissable (PDF, PT)',
+    'questionnaire_send' => 'Enregistrez le PDF rempli et envoyez-le à',
     'areas' => [
         'equipamentos' => ['title' => 'Équipements, maintenance et remplacement', 'desc' => 'Nous évaluons la performance des équipements, les besoins de maintenance, les options de remplacement et les nouveaux achats.'],
         'tratamento' => ['title' => 'Schémas de traitement des minerais', 'desc' => 'Nous étudions les circuits de traitement et développons des options techniques pour améliorer la productivité et la récupération.'],

@@ -11,6 +11,10 @@ return [
     'all_services_desc' => 'Cada pedido é avaliado de acordo com a fase do projeto, os dados disponíveis e o resultado pretendido.',
     'cons_label' => 'Consultoria mineira',
     'request_btn' => 'Apresentar necessidade',
+    'questionnaire_title' => 'Projeto de britagem e crivagem?',
+    'questionnaire_desc' => 'Após apresentar a sua necessidade, pode preencher este questionário técnico para nos enviar dados sobre o material, o produto pretendido e a capacidade. É específico para britagem e crivagem.',
+    'questionnaire_download' => 'Descarregar questionário preenchível (PDF)',
+    'questionnaire_send' => 'Guarde o PDF preenchido e envie-o para',
     'areas' => [
         'equipamentos' => ['title' => 'Equipamentos, manutenção e substituição', 'desc' => 'Avaliamos o desempenho dos equipamentos, necessidades de manutenção, substituição e aquisição de novas soluções.'],
         'tratamento' => ['title' => 'Esquemas de tratamento mineral', 'desc' => 'Estudamos os circuitos de tratamento e desenvolvemos alternativas técnicas para aumentar produtividade e recuperação.'],
