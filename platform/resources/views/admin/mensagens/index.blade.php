@@ -9,7 +9,7 @@
                 <span class="ml-2 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">{{ $naoLidas }}</span>
                 @endif
             </h1>
-            <p class="text-slate-500 text-sm mt-1">Mensagens recebidas pelo formulário de contacto.</p>
+            <p class="text-slate-500 text-sm mt-1">Pedidos e conversas por e-mail com os clientes.</p>
         </div>
     </div>
 
@@ -36,18 +36,21 @@
             </thead>
             <tbody class="divide-y divide-slate-100">
                 @forelse($mensagens as $m)
-                <tr class="{{ $m->lida ? 'hover:bg-slate-50' : 'bg-blue-50/40 hover:bg-blue-50' }} transition-colors">
+                <tr class="{{ ($m->lida && ! $m->has_unread_reply) ? 'hover:bg-slate-50' : 'bg-blue-50/40 hover:bg-blue-50' }} transition-colors">
                     {{-- Indicador não lida --}}
                     <td class="pl-5 py-4">
-                        @if(!$m->lida)
+                        @if(!$m->lida || $m->has_unread_reply)
                         <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
                         @endif
                     </td>
 
                     {{-- Remetente --}}
                     <td class="px-5 py-4">
-                        <div class="{{ $m->lida ? 'font-medium' : 'font-bold' }} text-[#0f2640]">{{ $m->name }}</div>
+                        <div class="{{ ($m->lida && ! $m->has_unread_reply) ? 'font-medium' : 'font-bold' }} text-[#0f2640]">{{ $m->name }}</div>
                         <div class="text-slate-400 text-xs">{{ $m->email }}</div>
+                        @if($m->has_unread_reply)
+                        <div class="mt-1 text-xs font-semibold text-blue-700">Nova resposta do cliente</div>
+                        @endif
                         @if($m->empresa)
                         <div class="text-slate-400 text-xs">{{ $m->empresa }}</div>
                         @endif
@@ -75,8 +78,8 @@
 
                     {{-- Data --}}
                     <td class="px-5 py-4 text-slate-400 text-xs whitespace-nowrap">
-                        {{ $m->created_at->format('d/m/Y') }}<br>
-                        {{ $m->created_at->format('H:i') }}
+                        {{ ($m->last_activity_at ?? $m->created_at)->format('d/m/Y') }}<br>
+                        {{ ($m->last_activity_at ?? $m->created_at)->format('H:i') }}
                     </td>
 
                     {{-- Acções --}}
@@ -109,7 +112,7 @@
                         <svg class="w-12 h-12 mx-auto mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
-                        <p class="font-medium">Nenhuma mensagem recebida ainda.</p>
+                        <p class="font-medium">Nenhuma conversa recebida ainda.</p>
                     </td>
                 </tr>
                 @endforelse

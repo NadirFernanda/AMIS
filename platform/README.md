@@ -36,9 +36,9 @@ Conteúdo é multi-idioma (**PT / EN / FR**) — os modelos guardam colunas `_en
 
 ## E-mail com Resend
 
-Os formulários de contacto e o questionário técnico guardam sempre os pedidos em `/admin/mensagens`. Quando `MAIL_NOTIFICATION_ADDRESS` está configurado, enviam também um aviso à equipa. Se o envio falhar, o pedido continua no painel e o erro fica no log do Laravel. O painel permite responder ao remetente por e-mail quando `MAIL_MAILER` está configurado como `smtp` ou `resend`; com o mailer `log`, o formulário de resposta fica indisponível.
+Os formulários de contacto e o questionário técnico guardam sempre os pedidos em `/admin/mensagens`. Quando `MAIL_NOTIFICATION_ADDRESS` está configurado, enviam também um aviso à equipa. Se o envio falhar, o pedido continua no painel e o erro fica no log do Laravel. O painel permite responder ao remetente por e-mail quando `MAIL_MAILER` está configurado como `smtp` ou `resend`; com o mailer `log`, o formulário de resposta fica indisponível. Cada resposta enviada fica guardada no histórico com o remetente e o destinatário.
 
-Para usar Resend, verificar primeiro o domínio remetente na conta Resend e adicionar no DNS os registos indicados para envio. Para receber mensagens em `info@amis.ao`, criar uma Inbox no Resend e configurar a receção no DNS; confirmar os registos MX existentes antes de os alterar. O endereço mostrado no site só deve ser usado depois de confirmar que recebe mensagens.
+Para usar Resend, verificar primeiro o domínio remetente na conta Resend e adicionar no DNS os registos indicados para envio. Para receber mensagens em `geral@amis.ao`, ativar **Enable receiving** no domínio, copiar o MX indicado pelo Resend para a Cloudflare e criar uma Inbox `geral@amis.ao`. Confirmar os MX existentes antes de os alterar. O endereço mostrado no site só deve ser usado depois de confirmar que recebe mensagens. O [Resend separa verificação de envio e receção](https://resend.com/docs/dashboard/receiving/custom-domains).
 
 No `.env` do servidor (não no repositório):
 
@@ -49,12 +49,17 @@ MAIL_HOST=smtp.resend.com
 MAIL_PORT=587
 MAIL_USERNAME=resend
 MAIL_PASSWORD=chave_api_resend
-MAIL_FROM_ADDRESS=info@amis.ao
+MAIL_FROM_ADDRESS=geral@amis.ao
 MAIL_FROM_NAME=AMIS
-MAIL_NOTIFICATION_ADDRESS=info@amis.ao
+MAIL_NOTIFICATION_ADDRESS=
+RESEND_INBOUND_API_KEY=chave_separada_com_full_access
+RESEND_WEBHOOK_SECRET=whsec_segredo_do_webhook
+RESEND_INBOUND_DOMAIN=amis.ao
 ```
 
-Depois, executar `php artisan config:cache` e testar um pedido de contacto. A chave API deve ficar apenas no `.env` do servidor. O Resend oferece envio SMTP sem dependências PHP adicionais; a conta gratuita tem limites de volume, que devem ser confirmados no [preçário atual](https://resend.com/pricing).
+`MAIL_PASSWORD` é a chave **Sending access** usada para SMTP. A leitura do conteúdo recebido pela API requer uma **outra chave Full access** em `RESEND_INBOUND_API_KEY`; a chave de envio não lê mensagens. Criar em **Resend → Webhooks** um endpoint `https://amis.ao/webhooks/resend` com os eventos `inbox.email.received` e `email.received`. Copiar o *signing secret* `whsec_...` desse webhook para `RESEND_WEBHOOK_SECRET`. O AMIS verifica a assinatura antes de ler o evento, importa o corpo pela API e associa a resposta à conversa pelo identificador da mensagem ou pelo código `[AMIS #ID]` do assunto. Se não houver correspondência, cria uma conversa nova. [Eventos de Inbox](https://resend.com/docs/webhooks/inboxes/email-received), [verificação de webhooks](https://resend.com/docs/webhooks/verify-webhooks-requests), [permissões das chaves](https://resend.com/changelog/new-api-key-permissions).
+
+Depois de publicar o código, executar `php artisan migrate --force`, `php artisan optimize:clear`, `php artisan config:cache`, `php artisan route:cache` e `php artisan view:cache`. O comando `php artisan resend:sync-inbox --all` importa o histórico recebido que ainda esteja disponível no Resend. O comando `php artisan resend:sync-inbox` reconcilia os últimos dois dias e está agendado a cada hora; configurar o [Laravel Scheduler](https://laravel.com/docs/13.x/scheduling#running-the-scheduler) no servidor para o executar. A sincronização é idempotente, para que os eventos repetidos não dupliquem mensagens. As chaves e o segredo devem ficar apenas no `.env` do servidor. A conta gratuita tem limites de volume, que devem ser confirmados no [preçário atual](https://resend.com/pricing).
 
 ---
 

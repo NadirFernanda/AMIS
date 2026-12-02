@@ -20,6 +20,9 @@ return [
 
     'resend' => [
         'key' => env('RESEND_API_KEY'),
+        'inbound_key' => env('RESEND_INBOUND_API_KEY'),
+        'webhook_secret' => env('RESEND_WEBHOOK_SECRET'),
+        'inbound_domain' => env('RESEND_INBOUND_DOMAIN', 'amis.ao'),
     ],
 
     'ses' => [

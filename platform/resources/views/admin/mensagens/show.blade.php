@@ -51,10 +51,11 @@
             </div>
         </div>
 
-        {{-- Assunto + Mensagem --}}
+        @if($mensagem->source !== 'email')
+        {{-- Pedido recebido pelo formulário --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-6">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="font-semibold text-[#0f2640] text-sm uppercase tracking-wide">Mensagem</h2>
+                <h2 class="font-semibold text-[#0f2640] text-sm uppercase tracking-wide">Pedido inicial · Formulário AMIS</h2>
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold
                     @switch($mensagem->subject)
                         @case('consultoria') bg-[#1a3a5c]/10 text-[#1a3a5c] @break
@@ -66,9 +67,49 @@
             </div>
             <div class="bg-slate-50 rounded-xl p-5 text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">{{ $mensagem->message }}</div>
         </div>
+        @endif
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 class="font-semibold text-[#0f2640]">Histórico da conversa</h2>
+            <p class="mt-1 text-sm text-slate-500">{{ $mensagem->emails->count() }} {{ $mensagem->emails->count() === 1 ? 'e-mail' : 'e-mails' }} nesta conversa.</p>
+
+            @forelse($mensagem->emails as $email)
+            <article class="mt-5 rounded-xl border p-5 {{ $email->direction === 'inbound' ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200 bg-slate-50' }}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wide {{ $email->direction === 'inbound' ? 'text-blue-700' : 'text-[#0f2640]' }}">
+                        {{ $email->direction === 'inbound' ? 'Recebido do cliente' : 'Enviado pela AMIS' }}
+                        @if($email->status === 'failed') · Falhou @endif
+                        @if($email->status === 'sending') · Envio em curso @endif
+                    </span>
+                    <time class="text-xs text-slate-500">{{ ($email->occurred_at ?? $email->created_at)->format('d/m/Y H:i') }}</time>
+                </div>
+                <dl class="mt-3 grid gap-1 text-sm text-slate-600">
+                    <div><dt class="inline font-semibold">De:</dt> <dd class="inline">{{ $email->from_email }}</dd></div>
+                    <div><dt class="inline font-semibold">Para:</dt> <dd class="inline">{{ $email->to_email }}</dd></div>
+                    <div><dt class="inline font-semibold">Assunto:</dt> <dd class="inline">{{ $email->subject }}</dd></div>
+                </dl>
+                <div class="mt-4 whitespace-pre-wrap break-words border-t border-slate-200 pt-4 text-sm leading-relaxed text-slate-800">{{ $email->body }}</div>
+                @if($email->attachments)
+                <div class="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-600">
+                    <strong>Anexos recebidos:</strong>
+                    @foreach($email->attachments as $attachment)
+                        @if(isset($attachment['id']))
+                        <a class="ml-2 font-semibold text-[#0f2640] underline" href="{{ route('admin.mensagens.anexos', [$mensagem, $email, $attachment['id']]) }}">{{ $attachment['filename'] ?? 'Anexo' }}</a>
+                        @else
+                        <span class="ml-2">{{ $attachment['filename'] ?? 'Anexo' }}</span>
+                        @endif
+                    @endforeach
+                </div>
+                @endif
+            </article>
+            @empty
+            <p class="mt-4 rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-500">Ainda não há e-mails nesta conversa.</p>
+            @endforelse
+        </section>
 
         <section id="responder" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
             <h2 class="font-semibold text-[#0f2640]">Responder por Email</h2>
+            <p class="mt-2 text-sm font-semibold text-[#0f2640]">De: {{ config('mail.from.address') }}</p>
             <p class="mt-1 text-sm text-slate-500">Para: {{ $mensagem->email }}</p>
             @if(!in_array(config('mail.default'), ['smtp', 'resend'], true))
             <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
