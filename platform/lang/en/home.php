@@ -1,28 +1,27 @@
 <?php
 return [
-    'hero_badge'       => 'Consulting · Training · Technology',
-    'hero_title_1'     => 'We Transform the',
-    'hero_title_2'     => 'Mining Sector',
-    'hero_title_3'     => 'in Angola',
-    'hero_desc'        => 'Specialised technical consulting and connections to mining equipment suppliers for mining companies in Angola and Southern Africa.',
+    'hero_badge'       => 'Technical diagnostics · Mining operations',
+    'hero_title_1'     => 'Identify',
+    'hero_title_2'     => 'production losses',
+    'hero_title_3'     => 'at your mining operation',
+    'hero_desc'        => 'We analyse downtime and processing equipment performance to help define technical priorities and an action plan.',
     'cta_suppliers'    => 'View Suppliers',
-    'cta_consulting'   => 'Request Consulting',
+    'cta_consulting'   => 'Request a Diagnostic',
     'scroll_explore'   => 'Explore',
     'no_stats'         => 'No statistics available.',
 
     // Services section
     'services_label'   => 'What we do',
-    'services_title'   => 'Complete Solutions for Mining',
-    'services_desc'    => 'From technical analysis to supplier connections, we cover all needs of the Angolan mining sector.',
+    'services_title'   => 'Start by identifying the problem',
+    'services_desc'    => 'A technical diagnostic helps prioritise operational actions and assess equipment needs.',
     'popular_badge'    => 'Popular',
-    'from_price'       => 'Starting from',
     'learn_more'       => 'Learn more',
     'see_suppliers'    => 'View suppliers',
 
     // Consulting card
-    'cons_title'       => 'Technical Consulting',
-    'cons_desc'        => 'Diagnostics, feasibility studies and optimisation of mining operations. Team with international experience.',
-    'cons_items'       => ['Operations diagnostics', 'Feasibility studies', 'Mining planning', 'Technical audits'],
+    'cons_title'       => 'Production Loss Diagnostic',
+    'cons_desc'        => 'Analysis of downtime and processing equipment performance, with prioritised technical recommendations.',
+    'cons_items'       => ['Operational data review', 'Agreed site visit', 'Likely causes of losses', 'Prioritised action plan'],
 
     // Suppliers card
     'supp_title'       => 'Equipment Suppliers',

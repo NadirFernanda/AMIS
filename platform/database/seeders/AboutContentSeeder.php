@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Estatistica;
 use App\Models\Membro;
 use Illuminate\Database\Seeder;
 
@@ -41,18 +40,5 @@ class AboutContentSeeder extends Seeder
             Membro::firstOrCreate(['slug' => $slug], $founder);
         }
 
-        foreach ([
-            ['chave' => 'projetos', 'valor' => '50+', 'descricao' => 'Projectos Concluídos', 'ordem' => 1],
-            ['chave' => 'cursos', 'valor' => '6', 'descricao' => 'Cursos Certificados', 'ordem' => 2],
-            ['chave' => 'profissionais', 'valor' => '200+', 'descricao' => 'Profissionais Formados', 'ordem' => 3],
-            ['chave' => 'paises', 'valor' => '4', 'descricao' => 'Países de Atuação', 'ordem' => 4],
-        ] as $stat) {
-            $key = $stat['chave'];
-            if ($key === 'projetos' && Estatistica::whereIn('chave', ['projetos', 'projectos'])->exists()) {
-                continue;
-            }
-            unset($stat['chave']);
-            Estatistica::firstOrCreate(['chave' => $key], $stat);
-        }
     }
 }

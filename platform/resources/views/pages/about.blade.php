@@ -59,14 +59,6 @@
                             <span class="text-white text-xs font-bold uppercase tracking-wider bg-[#c9922a] px-3 py-1 rounded-full">AMIS · Angola</span>
                         </div>
                     </div>
-                    @forelse($stats as $stat)
-                    <div class="bg-slate-50 rounded-2xl p-6 text-center border border-slate-100">
-                        <div class="text-3xl font-extrabold text-[#1a3a5c] mb-2">{{ $stat->valor }}</div>
-                        <div class="text-slate-500 text-sm">{{ $stat->descricao }}</div>
-                    </div>
-                    @empty
-                    <div class="col-span-2 text-center text-slate-400 text-sm py-4">{{ __('about.no_stats') }}</div>
-                    @endforelse
                 </div>
             </div>
         </div>

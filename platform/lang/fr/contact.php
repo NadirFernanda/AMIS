@@ -1,7 +1,7 @@
 <?php
 return [
     'page_title'        => 'Contact',
-    'page_desc'         => 'Contactez AMIS pour des conseils, une formation ou toute question sur nos services.',
+    'page_desc'         => 'Contactez AMIS pour un diagnostic technique ou toute question sur nos services.',
     'header_label'      => 'Contactez-nous',
     'header_title'      => 'Contact',
     'header_desc'       => 'Nous sommes prêts à vous aider. Remplissez le formulaire ou contactez-nous directement.',
@@ -22,8 +22,9 @@ return [
     'placeholder_email' => 'jean@entreprise.com',
     'placeholder_company' => 'Société Minière S.A.',
     'placeholder_message' => 'Décrivez votre projet ou votre question...',
+    'placeholder_diagnostic' => 'Décrivez l\'équipement ou l\'étape concernée, les arrêts et leur impact sur la production...',
     'subject_general'   => 'Informations Générales',
-    'subject_consulting' => 'Conseil',
+    'subject_consulting' => 'Diagnostic technique et conseil',
     'subject_equipment' => 'Équipements et Fournisseurs',
     'subject_partnership' => 'Partenariat',
     'submit_btn'        => 'Envoyer le Message',

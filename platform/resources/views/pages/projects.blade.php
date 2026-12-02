@@ -12,17 +12,6 @@
             <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('projects.header_label') }}</span>
             <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2">{{ __('projects.header_title') }}</h1>
             <p class="text-slate-300 mt-4 max-w-2xl">{{ __('projects.header_desc') }}</p>
-            {{-- Stats bar --}}
-            <div class="flex flex-wrap gap-8 mt-10">
-                @foreach([$projectos->count() . ' ' . __('projects.header_label'), __('projects.stat_countries'), __('projects.stat_trained'), __('projects.stat_satisfaction')] as $stat)
-                <div class="flex items-center gap-2 text-sm text-slate-300">
-                    <svg class="w-4 h-4 text-[#c9922a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    {{ $stat }}
-                </div>
-                @endforeach
-            </div>
         </div>
     </div>
 

@@ -93,23 +93,6 @@
             </div>
         </div>
 
-        {{-- Preços --}}
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
-            <h2 class="font-semibold text-[#0f2640] text-sm uppercase tracking-wide">Preços</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Preço USD <span class="text-red-400">*</span></label>
-                    <input type="text" name="preco_usd" value="{{ old('preco_usd', $consultoria->preco_usd) }}" required
-                           class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f2640]/20 focus:border-[#0f2640]">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Preço AKZ <span class="text-red-400">*</span></label>
-                    <input type="text" name="preco_aoa" value="{{ old('preco_aoa', $consultoria->preco_aoa) }}" required
-                           class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f2640]/20 focus:border-[#0f2640]">
-                </div>
-            </div>
-        </div>
-
         {{-- Funcionalidades --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
             <h2 class="font-semibold text-[#0f2640] text-sm uppercase tracking-wide">Funcionalidades Incluídas (PT)</h2>

@@ -1,7 +1,7 @@
 <?php
 return [
     'page_title'        => 'Contacto',
-    'page_desc'         => 'Entre em contacto com a AMIS para consultoria, formação ou qualquer questão sobre os nossos serviços.',
+    'page_desc'         => 'Entre em contacto com a AMIS para um diagnóstico técnico ou outras questões sobre os nossos serviços.',
     'header_label'      => 'Fale Connosco',
     'header_title'      => 'Contacto',
     'header_desc'       => 'Estamos prontos para ajudar. Preencha o formulário ou contacte-nos directamente.',
@@ -22,8 +22,9 @@ return [
     'placeholder_email' => 'joao@empresa.ao',
     'placeholder_company' => 'Empresa Mineração Lda.',
     'placeholder_message' => 'Descreva o seu projecto ou questão...',
+    'placeholder_diagnostic' => 'Indique o equipamento ou etapa afetada, as paragens e o impacto na produção...',
     'subject_general'   => 'Informação Geral',
-    'subject_consulting' => 'Consultoria',
+    'subject_consulting' => 'Diagnóstico técnico e consultoria',
     'subject_equipment' => 'Equipamentos e Fornecedores',
     'subject_partnership' => 'Parceria',
     'submit_btn'        => 'Enviar Mensagem',

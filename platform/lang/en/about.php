@@ -8,7 +8,7 @@ return [
     'mission_title'     => 'Who We Are',
     'mission_desc1'     => 'AMIS — Angola Mining Innovation & Solutions — was founded with a clear vision: to be the main technological and knowledge partner for the mining sector in Angola and the region.',
     'mission_desc2'     => 'The founders, trained in Russia and experienced at large international mining groups such as PHOSAGRO, decided to return to Angola to build a company that would serve as a bridge between global knowledge and local needs.',
-    'mission_desc3'     => 'Today, AMIS operates from Luanda and has active projects in Angola, Zambia, DRC and Mozambique, with a multidisciplinary team of engineers, geologists and technology specialists.',
+    'mission_desc3'     => 'Based in Luanda, AMIS aims to support mining operations with technical diagnostics and solutions adapted to local needs.',
     'team_label'        => 'Founders',
     'team_title'        => 'Our Founders',
     'team_desc'         => 'Angolan professionals with international training and experience, who founded AMIS with a vision to transform the mining sector.',

@@ -1,28 +1,27 @@
 <?php
 return [
-    'hero_badge'       => 'Consultoria · Formação · Tecnologia',
-    'hero_title_1'     => 'Transformamos o',
-    'hero_title_2'     => 'Sector Mineiro',
-    'hero_title_3'     => 'Angolano',
-    'hero_desc'        => 'Consultoria técnica especializada e ligação a fornecedores de equipamentos mineiros para empresas de mineração em Angola e na África Austral.',
+    'hero_badge'       => 'Diagnóstico técnico · Operações mineiras',
+    'hero_title_1'     => 'Identifique as',
+    'hero_title_2'     => 'perdas de produção',
+    'hero_title_3'     => 'na sua operação mineira',
+    'hero_desc'        => 'Analisamos paragens e desempenho dos equipamentos de tratamento para ajudar a definir prioridades técnicas e um plano de ação.',
     'cta_suppliers'    => 'Ver Fornecedores',
-    'cta_consulting'   => 'Solicitar Consultoria',
+    'cta_consulting'   => 'Solicitar Diagnóstico',
     'scroll_explore'   => 'Explorar',
     'no_stats'         => 'Sem estatísticas.',
 
     // Services section
     'services_label'   => 'O que fazemos',
-    'services_title'   => 'Soluções Completas para a Mineração',
-    'services_desc'    => 'Da análise técnica à ligação com fornecedores, cobrimos todas as necessidades do sector mineiro angolano.',
+    'services_title'   => 'Comece por identificar o problema',
+    'services_desc'    => 'Um diagnóstico técnico ajuda a priorizar ações na operação e a avaliar necessidades de equipamentos.',
     'popular_badge'    => 'Popular',
-    'from_price'       => 'A partir de',
     'learn_more'       => 'Saber mais',
     'see_suppliers'    => 'Ver fornecedores',
 
     // Consulting card
-    'cons_title'       => 'Consultoria Técnica',
-    'cons_desc'        => 'Diagnóstico, estudos de viabilidade e optimização de operações mineiras. Equipa com experiência internacional.',
-    'cons_items'       => ['Diagnóstico de operações', 'Estudos de viabilidade', 'Planeamento mineiro', 'Auditorias técnicas'],
+    'cons_title'       => 'Diagnóstico de Perdas de Produção',
+    'cons_desc'        => 'Análise de paragens e desempenho dos equipamentos de tratamento, com recomendações técnicas priorizadas.',
+    'cons_items'       => ['Análise dos dados de operação', 'Visita técnica acordada', 'Causas prováveis das perdas', 'Plano de ação priorizado'],
 
     // Suppliers card
     'supp_title'       => 'Fornecedores de Equipamentos',

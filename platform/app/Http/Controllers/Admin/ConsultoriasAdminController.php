@@ -75,8 +75,6 @@ class ConsultoriasAdminController extends Controller
             'tagline_en' => 'nullable|string|max:255',
             'tagline_fr' => 'nullable|string|max:255',
             'descricao'  => 'nullable|string',
-            'preco_usd'  => 'required|string|max:30',
-            'preco_aoa'  => 'required|string|max:50',
             'cor'        => 'required|string|max:30',
             'destaque'   => 'nullable|boolean',
             'ativo'      => 'nullable|boolean',

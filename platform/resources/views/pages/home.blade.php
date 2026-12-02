@@ -26,7 +26,7 @@
                     {{ __('home.hero_desc') }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('services') }}#consultoria"
+                    <a href="{{ route('contact', ['servico' => 'diagnostico']) }}"
                        class="inline-flex items-center justify-center gap-2 bg-[#c9922a] hover:bg-[#a67a22] text-white font-semibold px-7 py-3.5 rounded-lg transition-colors text-sm shadow-lg">
                         {{ __('home.cta_consulting') }}
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -47,28 +47,15 @@
             <div class="hidden lg:grid grid-cols-2 gap-3">
                 {{-- Photo mosaic --}}
                 <div class="col-span-2 grid grid-cols-2 gap-3">
-                    <div class="rounded-2xl overflow-hidden h-36 relative">
+                    <div class="rounded-2xl overflow-hidden h-64 relative">
                         <img src="/img/2.jpeg" alt="Mineração Angola" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0f2640]/60 to-transparent"></div>
                     </div>
-                    <div class="rounded-2xl overflow-hidden h-36 relative">
+                    <div class="rounded-2xl overflow-hidden h-64 relative">
                         <img src="/img/3.jpeg" alt="Consultoria Mineira" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0f2640]/60 to-transparent"></div>
                     </div>
                 </div>
-                @forelse($stats as $stat)
-                <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-4 text-center hover:bg-white/15 transition-colors">
-                    <div class="w-9 h-9 bg-[#c9922a]/20 rounded-xl flex items-center justify-center mx-auto mb-2">
-                        <svg class="w-5 h-5 text-[#c9922a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $stat->icon_path ?? 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z' }}"/>
-                        </svg>
-                    </div>
-                    <div class="text-2xl font-extrabold text-white mb-1">{{ $stat->valor }}</div>
-                    <div class="text-slate-400 text-xs">{{ $stat->descricao }}</div>
-                </div>
-                @empty
-                <div class="col-span-2 text-center text-slate-400 text-sm py-4">{{ __('home.no_stats') }}</div>
-                @endforelse
             </div>
             {{-- Mobile: single photo --}}
             <div class="lg:hidden rounded-2xl overflow-hidden h-40 relative">
@@ -122,12 +109,8 @@
                         </div>
                         @endforeach
                     </div>
-                    <div class="border-t border-slate-100 pt-5 flex items-end justify-between">
-                        <div>
-                            <span class="text-xs text-slate-400">{{ __('home.from_price') }}</span>
-                            <div class="text-[#1a3a5c] font-bold text-lg">$15,000 USD</div>
-                        </div>
-                        <a href="{{ route('services') }}#consultoria"
+                    <div class="border-t border-slate-100 pt-5 flex items-end justify-end">
+                        <a href="{{ route('services') }}#diagnostico"
                            class="text-[#1a3a5c] hover:text-[#c9922a] text-sm font-semibold flex items-center gap-1 transition-colors">
                             {{ __('home.learn_more') }}
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,7 +123,6 @@
 
                 {{-- Fornecedores --}}
                 <div class="group bg-[#1a3a5c] border border-[#1a3a5c] rounded-2xl hover:shadow-xl transition-all relative overflow-hidden">
-                    <div class="absolute top-4 right-4 z-10 bg-[#c9922a] text-white text-xs font-bold px-2.5 py-1 rounded-full">{{ __('home.popular_badge') }}</div>
                     <div class="relative h-44 overflow-hidden">
                         <img src="/img/5.jpeg" alt="Fornecedores de Equipamentos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#1a3a5c] via-[#1a3a5c]/60 to-transparent"></div>
@@ -204,11 +186,7 @@
                         </div>
                         @endforeach
                     </div>
-                    <div class="border-t border-slate-100 pt-5 flex items-end justify-between">
-                        <div>
-                            <span class="text-xs text-slate-400">{{ __('home.from_price') }}</span>
-                            <div class="text-[#0d8a7d] font-bold text-lg">$5,000 USD</div>
-                        </div>
+                    <div class="border-t border-slate-100 pt-5 flex items-end justify-end">
                         <a href="{{ route('services') }}#equipamentos"
                            class="text-[#0d8a7d] hover:text-[#c9922a] text-sm font-semibold flex items-center gap-1 transition-colors">
                             {{ __('home.learn_more') }}

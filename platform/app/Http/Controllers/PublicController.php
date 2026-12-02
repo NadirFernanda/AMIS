@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Consultoria;
 use App\Models\Membro;
 use App\Models\Equipamento;
-use App\Models\Estatistica;
 use App\Models\Fornecedor;
 use App\Models\Mensagem;
 use App\Models\Projecto;
@@ -22,10 +21,9 @@ class PublicController extends Controller
         if ($fornecedoresDestaque->count() < 3) {
             $fornecedoresDestaque = Fornecedor::ativos()->limit(3)->get();
         }
-        $stats = Estatistica::todos();
         $projectos    = Projecto::destaque()->limit(3)->get();
         $testemunhos = Testemunho::ativos()->limit(3)->get();
-        return view('pages.home', compact('fornecedoresDestaque', 'stats', 'projectos', 'testemunhos'));
+        return view('pages.home', compact('fornecedoresDestaque', 'projectos', 'testemunhos'));
     }
 
     public function services(): View
@@ -73,8 +71,7 @@ class PublicController extends Controller
     public function about(): View
     {
         $equipa = Membro::ativos()->get();
-        $stats  = Estatistica::todos();
-        return view('pages.about', compact('equipa', 'stats'));
+        return view('pages.about', compact('equipa'));
     }
 
     public function projects(): View

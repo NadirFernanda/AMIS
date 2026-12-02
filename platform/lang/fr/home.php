@@ -1,28 +1,27 @@
 <?php
 return [
-    'hero_badge'       => 'Conseil · Formation · Technologie',
-    'hero_title_1'     => 'Nous Transformons le',
-    'hero_title_2'     => 'Secteur Minier',
-    'hero_title_3'     => 'Angolais',
-    'hero_desc'        => 'Conseil technique spécialisé et mise en relation avec des fournisseurs d\'équipements miniers pour les entreprises minières en Angola et en Afrique australe.',
+    'hero_badge'       => 'Diagnostic technique · Opérations minières',
+    'hero_title_1'     => 'Identifiez les',
+    'hero_title_2'     => 'pertes de production',
+    'hero_title_3'     => 'de votre exploitation minière',
+    'hero_desc'        => 'Nous analysons les arrêts et la performance des équipements de traitement pour définir les priorités techniques et un plan d\'action.',
     'cta_suppliers'    => 'Voir les Fournisseurs',
-    'cta_consulting'   => 'Demander un Conseil',
+    'cta_consulting'   => 'Demander un Diagnostic',
     'scroll_explore'   => 'Explorer',
     'no_stats'         => 'Aucune statistique disponible.',
 
     // Services section
     'services_label'   => 'Ce que nous faisons',
-    'services_title'   => 'Solutions Complètes pour les Mines',
-    'services_desc'    => 'De l\'analyse technique à la mise en relation avec des fournisseurs, nous couvrons tous les besoins du secteur minier angolais.',
+    'services_title'   => 'Commencez par identifier le problème',
+    'services_desc'    => 'Un diagnostic technique aide à prioriser les actions et à évaluer les besoins en équipements.',
     'popular_badge'    => 'Populaire',
-    'from_price'       => 'À partir de',
     'learn_more'       => 'En savoir plus',
     'see_suppliers'    => 'Voir les fournisseurs',
 
     // Consulting card
-    'cons_title'       => 'Conseil Technique',
-    'cons_desc'        => 'Diagnostics, études de faisabilité et optimisation des opérations minières. Équipe avec expérience internationale.',
-    'cons_items'       => ['Diagnostic des opérations', 'Études de faisabilité', 'Planification minière', 'Audits techniques'],
+    'cons_title'       => 'Diagnostic des Pertes de Production',
+    'cons_desc'        => 'Analyse des arrêts et de la performance des équipements de traitement, avec recommandations techniques classées par priorité.',
+    'cons_items'       => ['Analyse des données d\'exploitation', 'Visite du site convenue', 'Causes probables des pertes', 'Plan d\'action priorisé'],
 
     // Suppliers card
     'supp_title'       => 'Fournisseurs d\'Équipements',
