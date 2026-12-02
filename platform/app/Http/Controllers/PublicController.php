@@ -22,7 +22,8 @@ class PublicController extends Controller
         }
         $projectos    = Projecto::destaque()->limit(3)->get();
         $testemunhos = Testemunho::ativos()->limit(3)->get();
-        return view('pages.home', compact('fornecedoresDestaque', 'projectos', 'testemunhos'));
+        $equipaDestaque = Membro::ativos()->limit(2)->get();
+        return view('pages.home', compact('fornecedoresDestaque', 'projectos', 'testemunhos', 'equipaDestaque'));
     }
 
     public function services(): View

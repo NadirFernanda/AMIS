@@ -2,15 +2,15 @@
     <x-slot name="title">{{ __('questionnaire.title') }}</x-slot>
     <x-slot name="description">{{ __('questionnaire.description') }}</x-slot>
 
-    <section class="bg-[#1a3a5c] py-16 text-white sm:py-20">
+    <section class="border-b border-slate-100 bg-white py-14 sm:py-18">
         <div class="mx-auto max-w-4xl px-4 sm:px-6">
-            <a href="{{ route('services') }}#areas" class="text-sm font-semibold text-[#f1cc7f] hover:underline">← {{ __('questionnaire.back') }}</a>
-            <h1 class="mt-5 text-3xl font-extrabold sm:text-4xl">{{ __('questionnaire.title') }}</h1>
-            <p class="mt-4 max-w-3xl leading-relaxed text-slate-200">{{ __('questionnaire.intro') }}</p>
+            <a href="{{ route('services') }}#areas" class="text-sm font-semibold text-[#9a6b18] hover:underline">← {{ __('questionnaire.back') }}</a>
+            <h1 class="mt-5 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('questionnaire.title') }}</h1>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">{{ __('questionnaire.intro') }}</p>
         </div>
     </section>
 
-    <section class="bg-slate-50 py-14 sm:py-20">
+    <section class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-4xl px-4 sm:px-6">
             @if(session('success'))
                 <div role="status" class="mb-8 rounded-xl border border-teal-200 bg-teal-50 p-5 font-semibold text-teal-800">{{ session('success') }}</div>
@@ -141,9 +141,9 @@
                     @endforeach
                 </section>
 
-                <div class="rounded-2xl bg-[#1a3a5c] p-6 text-white sm:p-8">
-                    <p class="text-sm text-slate-200">{{ __('questionnaire.submit_hint') }}</p>
-                    <button type="submit" class="mt-5 rounded-xl bg-[#c9922a] px-8 py-3 font-semibold text-white hover:bg-[#a67a22]">{{ __('questionnaire.submit') }}</button>
+                <div class="border-t border-slate-200 pt-8">
+                    <p class="text-sm text-slate-600">{{ __('questionnaire.submit_hint') }}</p>
+                    <button type="submit" class="mt-5 rounded-md bg-[#1a3a5c] px-7 py-3 font-semibold text-white hover:bg-[#10263d]">{{ __('questionnaire.submit') }}</button>
                 </div>
             </form>
         </div>

@@ -2,18 +2,7 @@
     <x-slot name="title">{{ __('suppliers.page_title') }}</x-slot>
     <x-slot name="description">{{ __('suppliers.page_desc') }}</x-slot>
 
-    {{-- HERO --}}
-    <section class="relative overflow-hidden bg-[#102b47] py-14 sm:py-16">
-        <div class="absolute inset-0">
-            <img src="/img/6.jpeg" alt="" class="h-full w-full object-cover opacity-20">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(13,138,125,0.35),transparent_44%),linear-gradient(112deg,rgba(16,43,71,0.95),rgba(16,43,71,0.72),rgba(16,43,71,0.96))]"></div>
-        </div>
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span class="inline-flex rounded-full border border-[#0d8a7d]/40 bg-[#0d8a7d]/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#6fd8c9]">{{ __('suppliers.header_label') }}</span>
-            <h1 class="mt-6 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">{{ __('suppliers.header_title') }}</h1>
-            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">{{ __('suppliers.header_desc') }}</p>
-        </div>
-    </section>
+    <x-page-intro :eyebrow="__('suppliers.header_label')" :title="__('suppliers.header_title')" :description="__('suppliers.header_desc')" />
 
     {{-- FILTROS + LISTA --}}
     <section class="bg-white py-16 sm:py-20">
@@ -115,12 +104,12 @@
     </section>
 
     {{-- CTA --}}
-    <section class="py-16 bg-[#0d8a7d]">
-        <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-extrabold text-white sm:text-3xl">{{ __('suppliers.cta_title') }}</h2>
-            <p class="mt-3 text-white/80">{{ __('suppliers.cta_desc') }}</p>
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('suppliers.cta_title') }}</h2>
+            <p class="mt-3 max-w-2xl text-slate-600">{{ __('suppliers.cta_desc') }}</p>
             <a href="{{ route('contact') }}"
-               class="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 text-sm font-bold text-[#0d8a7d] shadow-lg transition-colors hover:bg-slate-100">
+               class="mt-6 inline-flex items-center justify-center gap-2 rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">
                 {{ __('suppliers.cta_btn') }}
             </a>
         </div>

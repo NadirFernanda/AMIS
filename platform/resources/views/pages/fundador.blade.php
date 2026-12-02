@@ -4,21 +4,15 @@
 
     @php
         $cor     = $membro->cor ?? '#1a3a5c';
-        $bgPhoto = $membro->ordem === 1 ? '15' : '16';
         $tags    = is_array($membro->tags) ? $membro->tags : [];
     @endphp
 
     {{-- HERO --}}
-    <div class="relative overflow-hidden" style="background-color: {{ $cor }};">
-        <div class="absolute inset-0">
-            <img src="/img/{{ $bgPhoto }}.jpeg" alt="" class="w-full h-full object-cover opacity-20">
-            <div class="absolute inset-0" style="background: linear-gradient(to right, {{ $cor }}f5 40%, {{ $cor }}99 70%, {{ $cor }}44);"></div>
-        </div>
-
-        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+    <div class="border-b border-slate-100 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             {{-- Back --}}
             <a href="{{ route('about') }}#fundadores"
-               class="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-12 transition-colors group">
+               class="inline-flex items-center gap-2 text-[#9a6b18] hover:underline text-sm mb-10 group">
                 <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
@@ -28,26 +22,25 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8">
                 {{-- Avatar / Photo --}}
                 @if($membro->foto)
-                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border-4 border-white/30 shrink-0 shadow-xl">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-lg overflow-hidden shrink-0">
                     <img src="/img/{{ $membro->foto }}" alt="{{ $membro->nome }}" class="w-full h-full object-cover object-top">
                 </div>
                 @else
-                <div class="w-28 h-28 rounded-2xl border-4 border-white/20 flex items-center justify-center text-3xl font-extrabold text-white shrink-0"
-                     style="background-color: rgba(255,255,255,0.12); backdrop-filter: blur(8px);">
+                <div class="w-28 h-28 rounded-lg bg-slate-100 flex items-center justify-center text-3xl font-semibold text-[#1a3a5c] shrink-0">
                     {{ $initials }}
                 </div>
                 @endif
                 <div>
                     <div class="inline-flex items-center gap-2 mb-3">
-                        <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/15 text-white/80">
+                        <span class="text-sm font-semibold text-[#9a6b18]">
                             {{ $membro->cargo }} · AMIS Angola
                         </span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-3">
+                    <h1 class="text-4xl sm:text-5xl font-semibold text-[#1a3a5c] leading-tight mb-3">
                         {{ $membro->nome }}
                     </h1>
                     @if($membro->especializacao)
-                    <p class="text-white/70 text-lg font-medium">{{ $membro->especializacao }}</p>
+                    <p class="text-slate-600 text-lg">{{ $membro->especializacao }}</p>
                     @endif
                 </div>
             </div>
@@ -87,17 +80,12 @@
                 <div>
                     <div class="rounded-2xl border border-slate-100 overflow-hidden shadow-sm sticky top-24">
                         {{-- Card header with photo --}}
-                        <div class="h-48 relative overflow-hidden" style="background-color: {{ $cor }};">
+                        <div class="h-48 relative overflow-hidden bg-slate-100">
                             @if($membro->foto)
                             <img src="/img/{{ $membro->foto }}" alt="{{ $membro->nome }}" class="w-full h-full object-cover object-top">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
                             @else
-                            <div class="absolute inset-0 opacity-20">
-                                <img src="/img/{{ $bgPhoto }}.jpeg" alt="" class="w-full h-full object-cover">
-                            </div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-14 h-14 rounded-xl border-2 border-white/30 flex items-center justify-center text-xl font-extrabold text-white"
-                                     style="background-color: rgba(255,255,255,0.15);">
+                                <div class="w-14 h-14 rounded-lg bg-white flex items-center justify-center text-xl font-semibold text-[#1a3a5c]">
                                     {{ $initials }}
                                 </div>
                             </div>

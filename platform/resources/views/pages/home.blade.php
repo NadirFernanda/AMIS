@@ -1,101 +1,35 @@
 <x-layouts.public>
     <x-slot name="title">{{ __('nav.home') }}</x-slot>
 
-    {{-- HERO --}}
-    <section class="relative min-h-[82svh] sm:min-h-screen flex items-center overflow-hidden bg-[#0f2640]">
-        {{-- Real photo background --}}
-        <div class="absolute inset-0">
-            <img src="/img/1.jpeg" alt="" class="w-full h-full object-cover opacity-50">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0f2640]/95 via-[#0f2640]/60 to-[#0f2640]/20"></div>
-        </div>
-        {{-- Gradient accent --}}
-        <div class="absolute top-1/4 right-0 w-96 h-96 bg-[#c9922a] opacity-10 rounded-full blur-3xl"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
             <div>
-                <span class="inline-flex items-center gap-2 bg-white/10 text-[#c9922a] text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-[#c9922a]/30">
-                    <span class="w-1.5 h-1.5 bg-[#c9922a] rounded-full animate-pulse"></span>
-                    {{ __('home.hero_badge') }}
-                </span>
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-5 sm:mb-6">
-                    {{ __('home.hero_title_1') }}
-                    <span class="text-[#c9922a]">{{ __('home.hero_title_2') }}</span>
-                    {{ __('home.hero_title_3') }}
+                <p class="mb-4 text-sm font-semibold text-[#9a6b18]">{{ __('home.hero_badge') }}</p>
+                <h1 class="max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-[#1a3a5c] sm:text-5xl">
+                    {{ __('home.hero_title_1') }} {{ __('home.hero_title_2') }} {{ __('home.hero_title_3') }}
                 </h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-7 sm:mb-10 max-w-xl">
-                    {{ __('home.hero_desc') }}
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('contact') }}"
-                       class="inline-flex items-center justify-center gap-2 bg-[#c9922a] hover:bg-[#a67a22] text-white font-semibold px-7 py-3.5 rounded-lg transition-colors text-sm shadow-lg">
-                        {{ __('home.cta_consulting') }}
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                        </svg>
-                    </a>
-                    <a href="{{ route('fornecedores') }}"
-                       class="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white text-white font-semibold px-7 py-3.5 rounded-lg transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4a4 4 0 014-4h10a4 4 0 014 4v4M12 13a4 4 0 100-8 4 4 0 000 8z"/>
-                        </svg>
-                        {{ __('home.cta_suppliers') }}
-                    </a>
+                <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">{{ __('home.hero_desc') }}</p>
+                <div class="mt-8 flex flex-wrap items-center gap-5">
+                    <a href="{{ route('contact') }}" class="inline-flex rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_consulting') }}</a>
+                    <a href="{{ route('services') }}" class="text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">{{ __('nav.services') }}</a>
                 </div>
             </div>
-
-            {{-- Hero right: photo collage + stats --}}
-            <div class="hidden lg:grid grid-cols-2 gap-3">
-                {{-- Photo mosaic --}}
-                <div class="col-span-2 grid grid-cols-2 gap-3">
-                    <div class="rounded-2xl overflow-hidden h-64 relative">
-                        <img src="/img/2.jpeg" alt="Mineração Angola" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0f2640]/60 to-transparent"></div>
-                    </div>
-                    <div class="rounded-2xl overflow-hidden h-64 relative">
-                        <img src="/img/3.jpeg" alt="Consultoria Mineira" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0f2640]/60 to-transparent"></div>
-                    </div>
-                </div>
-            </div>
-            {{-- Mobile: single photo --}}
-            <div class="lg:hidden rounded-2xl overflow-hidden h-40 relative">
-                <img src="/img/2.jpeg" alt="Mineração Angola" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0f2640]/60 to-transparent"></div>
-            </div>
-        </div>
-
-        {{-- Scroll indicator --}}
-        <div class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-slate-400">
-            <span class="text-xs">{{ __('home.scroll_explore') }}</span>
-            <div class="w-5 h-8 border border-slate-500 rounded-full flex items-start justify-center p-1">
-                <div class="w-1 h-2 bg-[#c9922a] rounded-full animate-bounce"></div>
-            </div>
+            <img src="/img/2.jpeg" alt="{{ __('home.hero_badge') }}" class="h-72 w-full rounded-lg object-cover sm:h-96">
         </div>
     </section>
 
     {{-- SERVIÇOS --}}
-    <section class="bg-slate-50 py-20 sm:py-24">
+    <section class="border-t border-slate-100 bg-white py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mb-12 max-w-3xl">
-                <span class="text-sm font-semibold uppercase tracking-wider text-[#c9922a]">{{ __('home.services_label') }}</span>
-                <h2 class="mt-2 text-3xl font-extrabold text-[#1a3a5c] sm:text-4xl">{{ __('home.services_title') }}</h2>
+                <span class="text-sm font-semibold text-[#9a6b18]">{{ __('home.services_label') }}</span>
+                <h2 class="mt-2 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('home.services_title') }}</h2>
                 <p class="mt-4 leading-relaxed text-slate-600">{{ __('home.services_desc') }}</p>
             </div>
             <x-mining-services />
             <div class="mt-10">
                 <a href="{{ route('contact') }}" class="inline-flex rounded-xl bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_consulting') }}</a>
             </div>
-        </div>
-    </section>
-    {{-- PHOTO STRIP --}}
-    <section class="py-0 overflow-hidden">
-        <div class="flex gap-0 h-32 sm:h-44">
-            @foreach([7,8,9,10,11] as $n)
-            <div class="flex-1 overflow-hidden relative">
-                <img src="/img/{{ $n }}.jpeg" alt="" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
-                <div class="absolute inset-0 bg-[#0f2640]/30 hover:bg-[#0f2640]/0 transition-colors duration-500"></div>
-            </div>
-            @endforeach
         </div>
     </section>
 
@@ -215,98 +149,36 @@
     </section>
     @endif
 
-    {{-- SOBRE --}}
-    <section class="py-24 bg-[#1a3a5c]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section class="border-t border-slate-100 bg-white py-16 sm:py-20">
+        <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
             <div>
-                <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('home.about_label') }}</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6">{{ __('home.about_title') }}</h2>
-                <p class="text-slate-300 leading-relaxed mb-6">
-                    {{ __('home.about_desc1') }}
-                </p>
-                <p class="text-slate-300 leading-relaxed mb-10">
-                    {{ __('home.about_desc2') }}
-                </p>
-                <div class="grid grid-cols-2 gap-4 mb-10">
-                    @foreach([
-                        ['Co-Fundador', 'Engº MSc Puto Luís', 'Eng. de Minas, MISIS Moscovo', 'puto-luis'],
-                        ['Co-Fundadora', 'Engª Fernanda Gonçalves', 'Informática & Geologia', 'fernanda-goncalves'],
-                    ] as [$role, $name, $spec, $slug])
-                    <a href="{{ route('fundador', $slug) }}" class="bg-white/10 hover:bg-white/20 rounded-xl p-4 transition-colors group block">
-                        <span class="text-[#c9922a] text-xs font-bold uppercase">{{ $role }}</span>
-                        <div class="text-white font-semibold mt-1 text-sm group-hover:text-[#c9922a] transition-colors">{{ $name }}</div>
-                        <div class="text-slate-400 text-xs mt-0.5">{{ $spec }}</div>
-                        <div class="text-slate-500 text-xs mt-2 flex items-center gap-1 group-hover:text-slate-300 transition-colors">
-                            Ver perfil
-                            <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                        </div>
-                    </a>
+                <p class="text-sm font-semibold text-[#9a6b18]">{{ __('home.about_label') }}</p>
+                <h2 class="mt-2 text-3xl font-semibold text-[#1a3a5c] sm:text-4xl">{{ __('home.about_title') }}</h2>
+                <p class="mt-5 leading-relaxed text-slate-600">{{ __('home.about_desc1') }}</p>
+                <p class="mt-4 leading-relaxed text-slate-600">{{ __('home.about_desc2') }}</p>
+                <a href="{{ route('about') }}" class="mt-6 inline-block text-sm font-semibold text-[#1a3a5c] underline underline-offset-4">{{ __('home.know_team') }}</a>
+            </div>
+            @if($equipaDestaque->isNotEmpty())
+                <div class="grid gap-5 sm:grid-cols-2">
+                    @foreach($equipaDestaque as $membro)
+                        <a href="{{ route('fundador', $membro->slug) }}" class="block">
+                            @if($membro->foto)
+                                <img src="/img/{{ $membro->foto }}" alt="{{ $membro->nome }}" class="h-56 w-full rounded-lg object-cover object-top">
+                            @endif
+                            <p class="mt-3 font-semibold text-[#1a3a5c]">{{ $membro->nome }}</p>
+                            <p class="text-sm text-slate-600">{{ $membro->cargo }}</p>
+                        </a>
                     @endforeach
                 </div>
-                <a href="{{ route('about') }}" class="inline-flex items-center gap-2 bg-[#c9922a] hover:bg-[#a67a22] text-white font-semibold px-6 py-3 rounded-lg transition-colors text-sm">
-                    {{ __('home.know_team') }}
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                </a>
-            </div>
-
-            {{-- About photo grid --}}
-            <div class="grid grid-cols-2 gap-4">
-                <div class="rounded-2xl overflow-hidden h-52 col-span-2 relative">
-                    <img src="/img/15.jpeg" alt="Equipa AMIS" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0f2640]/50 to-transparent"></div>
-                    <div class="absolute bottom-4 left-4 text-white">
-                        <div class="text-xs text-[#c9922a] font-bold uppercase tracking-wider">AMIS</div>
-                        <div class="font-semibold text-sm">Angola Mining Innovation & Solutions</div>
-                    </div>
-                </div>
-                <div class="rounded-2xl overflow-hidden h-36">
-                    <img src="/img/16.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                </div>
-                <div class="rounded-2xl overflow-hidden h-36">
-                    <img src="/img/17.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                </div>
-            </div>
-
-            {{-- Values --}}
-            <div class="grid grid-cols-1 gap-4 lg:col-span-2 lg:grid-cols-3">
-                @foreach([
-                    [__('home.values_1_title'), __('home.values_1_desc'), 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'],
-                    [__('home.values_2_title'), __('home.values_2_desc'), 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'],
-                    [__('home.values_3_title'), __('home.values_3_desc'), 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'],
-                ] as [$title, $desc, $icon])
-                <div class="flex gap-4 bg-white/5 rounded-2xl p-5 hover:bg-white/10 transition-colors">
-                    <div class="w-10 h-10 bg-[#c9922a]/20 rounded-xl flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5 text-[#c9922a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-white font-semibold mb-1">{{ $title }}</h4>
-                        <p class="text-slate-400 text-sm leading-relaxed">{{ $desc }}</p>
-                    </div>
-                </div>
-                @endforeach
-            </div>
+            @endif
         </div>
     </section>
 
-    {{-- CTA FINAL --}}
-    <section class="py-20 bg-[#c9922a]">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">{{ __('home.cta_section_title') }}</h2>
-            <p class="text-white/80 text-lg mb-10">{{ __('home.cta_section_desc') }}</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('contact') }}"
-                   class="inline-flex items-center justify-center gap-2 bg-white text-[#c9922a] hover:bg-slate-100 font-bold px-8 py-3.5 rounded-lg transition-colors text-sm shadow-lg">
-                    {{ __('home.cta_contact') }}
-                </a>
-                <a href="{{ route('services') }}"
-                   class="inline-flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-[#c9922a] font-bold px-8 py-3.5 rounded-lg transition-colors text-sm">
-                    {{ __('home.cta_know_services') }}
-                </a>
-            </div>
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14 sm:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('home.cta_section_title') }}</h2>
+            <p class="mt-3 max-w-2xl text-slate-600">{{ __('home.cta_section_desc') }}</p>
+            <a href="{{ route('contact') }}" class="mt-6 inline-flex rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">{{ __('home.cta_contact') }}</a>
         </div>
     </section>
 </x-layouts.public>

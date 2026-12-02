@@ -1,8 +1,7 @@
-<div class="grid gap-6 md:grid-cols-2">
+<div class="grid gap-5 md:grid-cols-2">
     @foreach(__('services.areas') as $key => $area)
-    <article class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#c9922a]">{{ __('services.cons_label') }}</span>
-        <h3 class="mt-3 text-xl font-extrabold text-[#1a3a5c]">{{ $area['title'] }}</h3>
+    <article class="border-t border-slate-200 py-6 pr-6">
+        <h3 class="text-xl font-semibold text-[#1a3a5c]">{{ $area['title'] }}</h3>
         <p class="mt-3 text-sm leading-relaxed text-slate-600">{{ $area['desc'] }}</p>
         <a href="{{ route('contact', ['servico' => $key]) }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#1a3a5c] hover:text-[#c9922a]">
             {{ __('services.request_btn') }}

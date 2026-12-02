@@ -2,21 +2,10 @@
     <x-slot name="title">{{ __('projects.page_title') }}</x-slot>
     <x-slot name="description">{{ __('projects.page_desc') }}</x-slot>
 
-    {{-- HEADER --}}
-    <div class="relative bg-[#1a3a5c] py-28 overflow-hidden">
-        <div class="absolute inset-0">
-            <img src="/img/15.jpeg" alt="" class="w-full h-full object-cover opacity-25">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#1a3a5c] via-[#1a3a5c]/80 to-[#1a3a5c]/40"></div>
-        </div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span class="text-[#c9922a] text-sm font-semibold uppercase tracking-wider">{{ __('projects.header_label') }}</span>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2">{{ __('projects.header_title') }}</h1>
-            <p class="text-slate-300 mt-4 max-w-2xl">{{ __('projects.header_desc') }}</p>
-        </div>
-    </div>
+    <x-page-intro :eyebrow="__('projects.header_label')" :title="__('projects.header_title')" :description="__('projects.header_desc')" />
 
     {{-- PROJETOS COM FILTRO --}}
-    <section class="py-24 bg-slate-50" x-data="{ filtro: 'todos' }">
+    <section class="py-16 bg-white" x-data="{ filtro: 'todos' }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {{-- Filter tabs --}}
@@ -149,12 +138,12 @@
     @endif
 
     {{-- CTA --}}
-    <section class="py-16 bg-[#1a3a5c]">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">{{ __('projects.cta_title') }}</h2>
-            <p class="text-slate-300 mb-8 max-w-xl mx-auto">{{ __('projects.cta_desc') }}</p>
+    <section class="border-t border-slate-200 bg-[#f8f7f4] py-14">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-semibold text-[#1a3a5c]">{{ __('projects.cta_title') }}</h2>
+            <p class="mt-3 max-w-2xl text-slate-600">{{ __('projects.cta_desc') }}</p>
             <a href="{{ route('contact') }}"
-               class="inline-flex items-center gap-2 bg-[#c9922a] hover:bg-[#a67a22] text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-sm">
+               class="mt-6 inline-flex items-center gap-2 rounded-md bg-[#1a3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10263d]">
                 {{ __('projects.cta_btn') }}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
