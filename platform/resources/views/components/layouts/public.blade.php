@@ -15,8 +15,7 @@
     <nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm" aria-label="{{ __('nav.home') }}">
         <div class="mx-auto flex h-18 max-w-5xl items-center justify-between gap-5 px-4 sm:px-6">
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="AMIS — {{ __('nav.home') }}">
-                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-[#c9922a] text-sm font-bold text-white">A</span>
-                <span class="leading-tight"><strong class="block text-lg text-[#1a3a5c]">AMIS</strong><small class="block text-xs text-slate-500">Angola Mining</small></span>
+                <img src="/img/logo-amis.svg" alt="AMIS" width="105" height="40" class="h-10 w-auto">
             </a>
 
             <div class="hidden items-center gap-6 lg:flex">
@@ -66,7 +65,7 @@
     <footer class="border-t border-slate-200 bg-white">
         <div class="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
             <div>
-                <h2 class="text-xl font-bold text-[#1a3a5c]">AMIS</h2>
+                <img src="/img/logo-amis.svg" alt="AMIS" width="126" height="48" class="h-12 w-auto">
                 <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">{{ __('nav.footer_desc') }}</p>
             </div>
             <div>
