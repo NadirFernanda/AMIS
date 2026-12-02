@@ -52,6 +52,7 @@ cp .env.example .env
 php artisan key:generate
 
 php artisan migrate
+php artisan db:seed --class=AboutContentSeeder  # fundadores e estatísticas iniciais
 
 npm run dev        # noutro terminal
 php artisan serve
@@ -67,6 +68,7 @@ git pull origin main
 
 cd platform
 php artisan migrate --force
+php artisan db:seed --class=AboutContentSeeder --force
 
 php artisan view:clear
 php artisan route:clear
