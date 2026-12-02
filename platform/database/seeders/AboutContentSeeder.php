@@ -30,7 +30,9 @@ class AboutContentSeeder extends Seeder
                 'slug' => 'fernanda-goncalves',
                 'nome' => 'Engª Fernanda Gonçalves',
                 'foto' => 'fundadora-fernanda-goncalves.png',
-                'cargo' => 'Co-Fundadora',
+                'cargo' => 'Co-Fundadora · Docente Universitária',
+                'cargo_en' => 'Co-Founder · University Lecturer',
+                'cargo_fr' => 'Co-Fondatrice · Enseignante universitaire',
                 'especializacao' => 'Informática & Geologia',
                 'bio' => 'Especialista em integração de tecnologias digitais com geociências. Responsável pela plataforma digital da AMIS, sistemas de gestão de projectos e desenvolvimento de soluções de software para análise e modelagem geológica.',
                 'tags' => ['Tecnologia', 'Geologia', 'Transformação Digital', 'Gestão de Operações'],
@@ -52,6 +54,12 @@ class AboutContentSeeder extends Seeder
                     'bio_en' => $founder['bio_en'],
                     'bio_fr' => $founder['bio_fr'],
                     'tags' => $founder['tags'],
+                ]);
+            } elseif ($slug === 'fernanda-goncalves') {
+                $membro->update([
+                    'cargo' => $founder['cargo'],
+                    'cargo_en' => $founder['cargo_en'],
+                    'cargo_fr' => $founder['cargo_fr'],
                 ]);
             }
         }
