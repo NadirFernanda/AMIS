@@ -15,8 +15,8 @@ class AdminController extends Controller
             'ativos'          => User::where('role', 'cliente')->where('status', 'ativo')->count(),
             'pendentes'       => User::where('role', 'cliente')->where('status', 'pendente')->count(),
             'inativos'        => User::where('role', 'cliente')->where('status', 'inativo')->count(),
-            'mensagens_total' => Mensagem::count(),
-            'mensagens_nao_lidas' => Mensagem::naoLidas()->count(),
+            'mensagens_total' => Mensagem::mailbox('geral')->count(),
+            'mensagens_nao_lidas' => Mensagem::mailbox('geral')->naoLidas()->count(),
         ];
 
         $recentes = User::where('role', 'cliente')
@@ -25,6 +25,7 @@ class AdminController extends Controller
             ->get();
 
         $mensagensRecentes = Mensagem::query()
+            ->mailbox('geral')
             ->withExists(['emails as has_unread_reply' => fn ($query) => $query->where('direction', 'inbound')->whereNull('read_at')])
             ->orderByRaw('COALESCE(last_activity_at, created_at) DESC')
             ->take(5)

@@ -25,6 +25,7 @@ A página pública `/formacoes` apresenta 64 cursos do catálogo institucional A
 | Projectos (portfólio em preparação) | `/projectos` | `/admin/projectos` |
 | Sobre / Equipa | `/sobre`, `/fundadores/{slug}` | `/admin/equipa` |
 | Contacto | `/contacto` | `/admin/mensagens` |
+| Mensagens comerciais | — | `/comercial/mensagens` (comercial e admin) |
 | Estatísticas (home) | — | `/admin/estatisticas` |
 | Testemunhos | — | `/admin/testemunhos` |
 | Área de Cliente (autenticada) | `/cliente/dashboard` | — |
@@ -66,6 +67,12 @@ Depois de publicar o código, executar `php artisan migrate --force`, `php artis
 ---
 
 ## Acesso ao painel administrativo
+
+A caixa comercial fica em `/comercial/mensagens`. E-mails recebidos em `MAIL_COMMERCIAL_ADDRESS` (por defeito `comercial@amis.ao`) entram nessa caixa; os restantes pedidos continuam na caixa geral. A conta com papel `comercial` só pode consultar, marcar como lidas, responder e eliminar conversas comerciais. O administrador também pode abrir essa caixa pelo menu, mantendo acesso separado à caixa geral e ao restante painel. Respostas comerciais saem pelo endereço configurado em `MAIL_COMMERCIAL_ADDRESS`.
+
+Antes de usar a caixa em produção, criar a Inbox `comercial@amis.ao` no Resend para o mesmo domínio e confirmar o recebimento. Definir `MAIL_COMMERCIAL_ADDRESS` no `.env` do servidor se o endereço for diferente. O webhook e a chave de leitura já usados pela caixa geral servem para importar as duas caixas; verificar que a chave tem acesso à nova Inbox. Criar a conta do comercial no servidor com `php artisan comercial:create`, que pede nome, e-mail de acesso e palavra-passe de forma interativa. Depois de publicar, executar a migração e limpar o cache de configuração e rotas. A conta não é criada automaticamente pelo deploy.
+
+Os formulários públicos de contacto continuam a alimentar a caixa geral. Para encaminhar um pedido diretamente ao comercial, o cliente deve enviar para o endereço comercial depois de a Inbox estar ativa.
 
 Depois de publicar o código e executar as migrações no servidor, criar a conta do cofundador com:
 

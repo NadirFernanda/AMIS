@@ -116,5 +116,6 @@ return [
     ],
 
     'notification_address' => env('MAIL_NOTIFICATION_ADDRESS'),
+    'commercial_address' => env('MAIL_COMMERCIAL_ADDRESS', 'comercial@amis.ao'),
 
 ];

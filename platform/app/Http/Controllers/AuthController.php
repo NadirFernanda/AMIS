@@ -12,7 +12,7 @@ class AuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route(Auth::user()->isAdmin() ? 'admin.dashboard' : 'cliente.dashboard');
+            return redirect()->route($this->homeRoute(Auth::user()));
         }
 
         return view('auth.login');
@@ -30,7 +30,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route($request->user()->isAdmin() ? 'admin.dashboard' : 'cliente.dashboard'));
+            return redirect()->intended(route($this->homeRoute($request->user())));
         }
 
         return back()
@@ -46,5 +46,10 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
+    }
+
+    private function homeRoute($user): string
+    {
+        return $user->isAdmin() ? 'admin.dashboard' : ($user->isComercial() ? 'comercial.mensagens.index' : 'cliente.dashboard');
     }
 }

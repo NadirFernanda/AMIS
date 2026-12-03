@@ -21,7 +21,7 @@
                 </div>
                 <div class="border-t border-slate-200 pt-5">
                     <p class="text-sm text-slate-500">{{ __('contact.label_email') }}</p>
-                    <a href="mailto:info@amis.ao" class="mt-1 inline-block font-semibold text-[#1a3a5c] underline underline-offset-4">info@amis.ao</a>
+                    <a href="mailto:geral@amis.ao" class="mt-1 inline-block font-semibold text-[#1a3a5c] underline underline-offset-4">geral@amis.ao</a>
                 </div>
                 <img src="/img/13.jpeg" alt="" class="h-48 w-full rounded-lg object-cover">
             </div>

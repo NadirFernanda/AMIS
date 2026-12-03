@@ -19,17 +19,19 @@ class MensagensAdminController extends Controller
     public function index()
     {
         $mensagens = Mensagem::query()
+            ->mailbox($this->mailbox())
             ->with('fornecedor')
             ->withExists(['emails as has_unread_reply' => fn ($query) => $query->where('direction', 'inbound')->whereNull('read_at')])
             ->orderByRaw('COALESCE(last_activity_at, created_at) DESC')
             ->paginate(20);
-        $naoLidas = Mensagem::naoLidas()->count();
+        $naoLidas = Mensagem::mailbox($this->mailbox())->naoLidas()->count();
 
         return view('admin.mensagens.index', compact('mensagens', 'naoLidas'));
     }
 
     public function show(Mensagem $mensagem)
     {
+        $this->authorizeMailbox($mensagem);
         if (! $mensagem->lida) {
             $mensagem->update(['lida' => true]);
         }
@@ -41,6 +43,7 @@ class MensagensAdminController extends Controller
 
     public function responder(Request $request, Mensagem $mensagem): RedirectResponse
     {
+        $this->authorizeMailbox($mensagem);
         $validated = $request->validate([
             'resposta' => ['required', 'string', 'min:5', 'max:10000'],
         ]);
@@ -49,7 +52,7 @@ class MensagensAdminController extends Controller
             return back()->withInput()->with('error', 'O envio de e-mail ainda não está configurado no servidor.');
         }
 
-        $from = (string) config('mail.from.address');
+        $from = (string) ($this->mailbox() === 'comercial' ? config('mail.commercial_address') : config('mail.from.address'));
         if (! filter_var($from, FILTER_VALIDATE_EMAIL)) {
             return back()->withInput()->with('error', 'O endereço de envio não está configurado corretamente.');
         }
@@ -89,16 +92,17 @@ class MensagensAdminController extends Controller
                 'exception' => $exception,
             ]);
 
-            return redirect()->route('admin.mensagens.show', $mensagem)
+            return redirect()->route($this->route('show'), $mensagem)
                 ->with('error', 'O e-mail pode ter sido enviado, mas não foi possível atualizar o histórico. Verifique no Resend antes de tentar novamente.');
         }
 
-        return redirect()->route('admin.mensagens.show', $mensagem)
+        return redirect()->route($this->route('show'), $mensagem)
             ->with('success', 'Resposta enviada por e-mail para '.$mensagem->email.'.');
     }
 
     public function marcarLida(Mensagem $mensagem)
     {
+        $this->authorizeMailbox($mensagem);
         $mensagem->update(['lida' => ! $mensagem->lida]);
 
         return back()->with('success', 'Estado da mensagem atualizado.');
@@ -106,6 +110,7 @@ class MensagensAdminController extends Controller
 
     public function downloadAttachment(Mensagem $mensagem, MensagemEmail $email, string $attachmentId)
     {
+        $this->authorizeMailbox($mensagem);
         abort_unless($email->mensagem_id === $mensagem->id && $email->direction === 'inbound', 404);
         abort_unless(collect($email->attachments)->contains(fn ($attachment) => ($attachment['id'] ?? null) === $attachmentId), 404);
         abort_unless($email->provider_email_id && preg_match('/^[a-zA-Z0-9-]{10,80}$/', $attachmentId), 404);
@@ -124,9 +129,25 @@ class MensagensAdminController extends Controller
 
     public function destroy(Mensagem $mensagem)
     {
+        $this->authorizeMailbox($mensagem);
         $mensagem->delete();
 
-        return redirect()->route('admin.mensagens.index')
+        return redirect()->route($this->route('index'))
             ->with('success', 'Mensagem eliminada.');
+    }
+
+    private function mailbox(): string
+    {
+        return request()->routeIs('comercial.*') ? 'comercial' : 'geral';
+    }
+
+    private function route(string $action): string
+    {
+        return ($this->mailbox() === 'comercial' ? 'comercial' : 'admin').'.mensagens.'.$action;
+    }
+
+    private function authorizeMailbox(Mensagem $mensagem): void
+    {
+        abort_unless($mensagem->mailbox === $this->mailbox(), 404);
     }
 }

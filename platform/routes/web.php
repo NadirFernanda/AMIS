@@ -121,3 +121,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/testemunhos/{testemunho}/toggle', [TestemunhosAdminController::class, 'toggleAtivo'])
         ->name('testemunhos.toggle');
 });
+
+// Caixa comercial: o comercial não recebe permissões administrativas.
+Route::middleware(['auth', 'comercial'])->prefix('comercial')->name('comercial.')->group(function () {
+    Route::get('/mensagens', [MensagensAdminController::class, 'index'])->name('mensagens.index');
+    Route::get('/mensagens/{mensagem}', [MensagensAdminController::class, 'show'])->name('mensagens.show');
+    Route::post('/mensagens/{mensagem}/responder', [MensagensAdminController::class, 'responder'])->name('mensagens.responder')->middleware('throttle:5,1');
+    Route::get('/mensagens/{mensagem}/emails/{email}/anexos/{attachmentId}', [MensagensAdminController::class, 'downloadAttachment'])->name('mensagens.anexos');
+    Route::patch('/mensagens/{mensagem}/lida', [MensagensAdminController::class, 'marcarLida'])->name('mensagens.toggle');
+    Route::delete('/mensagens/{mensagem}', [MensagensAdminController::class, 'destroy'])->name('mensagens.destroy');
+});

@@ -36,6 +36,10 @@
                     <span class="text-slate-600">Pedidos, clientes e conteúdo do site.</span>
                 </div>
                 <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-[#1a3a5c]/15 py-4 text-sm">
+                    <span class="font-bold text-[#1a3a5c]">Comercial</span>
+                    <span class="text-slate-600">Conversas recebidas no endereço comercial.</span>
+                </div>
+                <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-[#1a3a5c]/15 py-4 text-sm">
                     <span class="font-bold text-[#1a3a5c]">Clientes</span>
                     <span class="text-slate-600">Dados da conta e acesso aos serviços AMIS.</span>
                 </div>

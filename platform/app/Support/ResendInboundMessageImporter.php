@@ -86,6 +86,10 @@ class ResendInboundMessageImporter
 
             return;
         }
+        $commercialAddress = strtolower((string) config('mail.commercial_address'));
+        $mailbox = $commercialAddress !== '' && collect($allRecipients)->contains(
+            fn ($address) => $this->address((string) $address) === $commercialAddress
+        ) ? 'comercial' : 'geral';
         $subject = (string) ($email['subject'] ?? data_get($event, 'data.email.subject') ?? data_get($event, 'data.subject') ?? '(Sem assunto)');
         $html = is_string($email['html'] ?? null) ? $email['html'] : null;
         $body = is_string($email['text'] ?? null) ? $email['text'] : '';
@@ -110,7 +114,7 @@ class ResendInboundMessageImporter
             return;
         }
 
-        DB::transaction(function () use ($id, $threadId, $fromRaw, $from, $to, $subject, $body, $html, $messageId, $headers, $when, $attachments) {
+        DB::transaction(function () use ($id, $threadId, $fromRaw, $from, $to, $subject, $body, $html, $messageId, $headers, $when, $attachments, $mailbox) {
             $inserted = DB::table('resend_imports')->insertOrIgnore([
                 'provider_email_id' => $id,
                 'created_at' => now(),
@@ -122,7 +126,7 @@ class ResendInboundMessageImporter
                 return;
             }
 
-            $mensagem = $this->findConversation($threadId, $headers, $subject, $from);
+            $mensagem = $this->findConversation($threadId, $headers, $subject, $from, $mailbox);
             if (! $mensagem) {
                 $name = trim(preg_replace('/<[^>]*>\s*$/', '', $fromRaw), " \t\n\r\0\x0B\"");
                 $mensagem = Mensagem::create([
@@ -138,6 +142,7 @@ class ResendInboundMessageImporter
                     'internet_message_id' => $messageId,
                     'last_activity_at' => $when,
                     'lida' => false,
+                    'mailbox' => $mailbox,
                 ]);
             } else {
                 if (! $mensagem->last_activity_at || $when->greaterThan($mensagem->last_activity_at)) {
@@ -162,15 +167,15 @@ class ResendInboundMessageImporter
         });
     }
 
-    private function findConversation(?string $threadId, array $headers, string $subject, string $from): ?Mensagem
+    private function findConversation(?string $threadId, array $headers, string $subject, string $from, string $mailbox): ?Mensagem
     {
         if ($threadId) {
-            $root = Mensagem::where('provider_thread_id', $threadId)->first();
+            $root = Mensagem::mailbox($mailbox)->where('provider_thread_id', $threadId)->first();
             if ($root) {
                 return $root;
             }
 
-            $email = MensagemEmail::where('provider_thread_id', $threadId)->first();
+            $email = MensagemEmail::where('provider_thread_id', $threadId)->whereHas('mensagem', fn ($query) => $query->mailbox($mailbox))->first();
             if ($email) {
                 return $email->mensagem;
             }
@@ -181,12 +186,12 @@ class ResendInboundMessageImporter
         ]));
         preg_match_all('/<[^<>]+>/', $references, $ids);
         foreach ($ids[0] as $reference) {
-            $root = Mensagem::where('internet_message_id', $reference)->first();
+            $root = Mensagem::mailbox($mailbox)->where('internet_message_id', $reference)->first();
             if ($root) {
                 return $root;
             }
 
-            $email = MensagemEmail::where('internet_message_id', $reference)->first();
+            $email = MensagemEmail::where('internet_message_id', $reference)->whereHas('mensagem', fn ($query) => $query->mailbox($mailbox))->first();
             if ($email) {
                 return $email->mensagem;
             }
@@ -194,7 +199,7 @@ class ResendInboundMessageImporter
 
         if (preg_match('/\[AMIS\s*#(\d+)\]/i', $subject, $match)) {
             $root = Mensagem::find((int) $match[1]);
-            if ($root && strtolower($root->email) === strtolower($from)) {
+            if ($root && $root->mailbox === $mailbox && strtolower($root->email) === strtolower($from)) {
                 return $root;
             }
         }

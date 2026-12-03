@@ -8,7 +8,7 @@ class Mensagem extends Model
 {
     protected $table = 'mensagens';
 
-    protected $fillable = ['name', 'email', 'empresa', 'subject', 'message', 'lida', 'fornecedor_id', 'source', 'email_subject', 'received_to_email', 'provider_email_id', 'provider_thread_id', 'internet_message_id', 'last_activity_at'];
+    protected $fillable = ['name', 'email', 'empresa', 'subject', 'message', 'lida', 'fornecedor_id', 'source', 'email_subject', 'received_to_email', 'provider_email_id', 'provider_thread_id', 'internet_message_id', 'last_activity_at', 'mailbox'];
 
     protected $casts = ['lida' => 'boolean', 'last_activity_at' => 'datetime'];
 
@@ -47,5 +47,10 @@ class Mensagem extends Model
             $query->where('lida', false)
                 ->orWhereHas('emails', fn ($emails) => $emails->where('direction', 'inbound')->whereNull('read_at'));
         });
+    }
+
+    public function scopeMailbox($query, string $mailbox)
+    {
+        return $query->where('mailbox', $mailbox);
     }
 }

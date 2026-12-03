@@ -1,8 +1,9 @@
 <x-layouts.admin>
+    @php($mailRoute = request()->routeIs('comercial.*') ? 'comercial' : 'admin')
     <x-slot name="title">Mensagem</x-slot>
 
     <div class="flex items-center gap-3 mb-8">
-        <a href="{{ route('admin.mensagens.index') }}"
+        <a href="{{ route($mailRoute.'.mensagens.index') }}"
            class="text-slate-400 hover:text-[#0f2640] transition-colors">
             <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
         </a>
@@ -39,7 +40,7 @@
                     <p class="font-medium text-slate-700">{{ $mensagem->empresa }}</p>
                 </div>
                 @endif
-                @if($mensagem->fornecedor)
+                @if($mensagem->fornecedor && auth()->user()->isAdmin())
                 <div>
                     <p class="text-slate-400 text-xs mb-1">Fornecedor pedido</p>
                     <a href="{{ route('admin.fornecedores.edit', $mensagem->fornecedor) }}"
@@ -92,7 +93,7 @@
                     <strong>Anexos recebidos:</strong>
                     @foreach($email->attachments as $attachment)
                         @if(isset($attachment['id']))
-                        <a class="ml-2 font-semibold text-[#0f2640] underline" href="{{ route('admin.mensagens.anexos', [$mensagem, $email, $attachment['id']]) }}">{{ $attachment['filename'] ?? 'Anexo' }}</a>
+                        <a class="ml-2 font-semibold text-[#0f2640] underline" href="{{ route($mailRoute.'.mensagens.anexos', [$mensagem, $email, $attachment['id']]) }}">{{ $attachment['filename'] ?? 'Anexo' }}</a>
                         @else
                         <span class="ml-2">{{ $attachment['filename'] ?? 'Anexo' }}</span>
                         @endif
@@ -107,14 +108,14 @@
 
         <section id="responder" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
             <h2 class="font-semibold text-[#0f2640]">Responder por Email</h2>
-            <p class="mt-2 text-sm font-semibold text-[#0f2640]">De: {{ config('mail.from.address') }}</p>
+            <p class="mt-2 text-sm font-semibold text-[#0f2640]">De: {{ $mailRoute === 'comercial' ? config('mail.commercial_address') : config('mail.from.address') }}</p>
             <p class="mt-1 text-sm text-slate-500">Para: {{ $mensagem->email }}</p>
             @if(!in_array(config('mail.default'), ['smtp', 'resend'], true))
             <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
                 O envio de e-mail ainda não está configurado no servidor. Configure o Resend antes de responder pelo painel.
             </p>
             @else
-            <form method="POST" action="{{ route('admin.mensagens.responder', $mensagem) }}" class="mt-5 space-y-4">
+            <form method="POST" action="{{ route($mailRoute.'.mensagens.responder', $mensagem) }}" class="mt-5 space-y-4">
                 @csrf
                 <div>
                     <label for="resposta" class="mb-2 block text-sm font-semibold text-slate-700">A sua resposta</label>
@@ -134,7 +135,7 @@
                 <i data-lucide="reply" class="w-4 h-4" aria-hidden="true"></i>
                 Responder por Email
             </a>
-            <form method="POST" action="{{ route('admin.mensagens.destroy', $mensagem) }}"
+            <form method="POST" action="{{ route($mailRoute.'.mensagens.destroy', $mensagem) }}"
                   onsubmit="return confirm('Eliminar esta mensagem definitivamente?')">
                 @csrf @method('DELETE')
                 <button type="submit"
@@ -143,7 +144,7 @@
                     Eliminar
                 </button>
             </form>
-            <a href="{{ route('admin.mensagens.index') }}" class="text-slate-500 hover:text-slate-700 text-sm font-medium transition-colors px-2">
+            <a href="{{ route($mailRoute.'.mensagens.index') }}" class="text-slate-500 hover:text-slate-700 text-sm font-medium transition-colors px-2">
                 Voltar ao inbox
             </a>
         </div>

@@ -1,10 +1,11 @@
 <x-layouts.admin>
-    <x-slot name="title">Mensagens</x-slot>
+    @php($mailRoute = request()->routeIs('comercial.*') ? 'comercial' : 'admin')
+    <x-slot name="title">{{ $mailRoute === 'comercial' ? 'Mensagens comerciais' : 'Mensagens gerais' }}</x-slot>
 
     <div class="flex items-center justify-between mb-8">
         <div>
             <h1 class="text-2xl font-extrabold text-[#0f2640]">
-                Caixa de Entrada
+                {{ $mailRoute === 'comercial' ? 'Caixa comercial' : 'Caixa geral' }}
                 @if($naoLidas > 0)
                 <span class="ml-2 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">{{ $naoLidas }}</span>
                 @endif
@@ -83,12 +84,12 @@
                     {{-- Acções --}}
                     <td class="px-5 py-4 text-right">
                         <div class="flex items-center justify-end gap-2">
-                            <a href="{{ route('admin.mensagens.show', $m) }}"
+                            <a href="{{ route($mailRoute.'.mensagens.show', $m) }}"
                                class="inline-flex items-center gap-1 text-xs font-medium text-[#0f2640] hover:text-[#c9922a] transition-colors px-3 py-1.5 rounded-lg hover:bg-slate-100">
                                 <i data-lucide="eye" class="w-3.5 h-3.5" aria-hidden="true"></i>
                                 Ver
                             </a>
-                            <form method="POST" action="{{ route('admin.mensagens.destroy', $m) }}"
+                            <form method="POST" action="{{ route($mailRoute.'.mensagens.destroy', $m) }}"
                                   onsubmit="return confirm('Eliminar esta mensagem?')">
                                 @csrf @method('DELETE')
                                 <button type="submit"

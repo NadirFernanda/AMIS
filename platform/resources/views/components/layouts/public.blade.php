@@ -87,7 +87,7 @@
                     <h2 class="font-semibold text-[#1a3a5c]">{{ __('nav.footer_contact') }}</h2>
                     <ul class="mt-3 space-y-2 text-sm text-slate-600">
                         <li>Luanda, Angola</li>
-                        <li><a href="mailto:info@amis.ao" class="text-[#1a3a5c] hover:underline">info@amis.ao</a></li>
+                        <li><a href="mailto:geral@amis.ao" class="text-[#1a3a5c] hover:underline">geral@amis.ao</a></li>
                         <li><a href="{{ route('contact') }}" class="text-[#1a3a5c] hover:underline">{{ __('nav.contact') }}</a></li>
                     </ul>
                 </div>

@@ -12,8 +12,8 @@ class ClienteController extends Controller
 {
     public function dashboard(): View|RedirectResponse
     {
-        if (Auth::user()->isAdmin()) {
-            return redirect()->route('admin.dashboard');
+        if (Auth::user()->isAdmin() || Auth::user()->isComercial()) {
+            return redirect()->route(Auth::user()->isAdmin() ? 'admin.dashboard' : 'comercial.mensagens.index');
         }
 
         return view('cliente.dashboard', [
@@ -26,7 +26,7 @@ class ClienteController extends Controller
     public function storeTestemunho(Request $request)
     {
         $user = Auth::user();
-        abort_if($user->isAdmin(), 403);
+        abort_if($user->isAdmin() || $user->isComercial(), 403);
 
         // Enforce one testimonial per user (same check as UI)
         if (Testemunho::where('nome', $user->name)->exists()) {

@@ -52,6 +52,38 @@ Artisan::command('admin:create', function () {
     return 0;
 })->purpose('Criar uma conta de administrador com palavra-passe oculta');
 
+Artisan::command('comercial:create', function () {
+    $name = trim((string) $this->ask('Nome do comercial'));
+    $email = strtolower(trim((string) $this->ask('E-mail de acesso do comercial')));
+
+    if ($name === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL) || User::where('email', $email)->exists()) {
+        $this->error('Indique um nome e um e-mail válidos que ainda não estejam registados.');
+
+        return 1;
+    }
+
+    $password = (string) $this->secret('Palavra-passe (mínimo 12 caracteres)');
+    $confirmation = (string) $this->secret('Confirmar palavra-passe');
+
+    if (strlen($password) < 12 || $password !== $confirmation) {
+        $this->error('A palavra-passe deve ter pelo menos 12 caracteres e coincidir com a confirmação.');
+
+        return 1;
+    }
+
+    User::create([
+        'name' => $name,
+        'email' => $email,
+        'password' => Hash::make($password),
+        'role' => 'comercial',
+        'status' => 'ativo',
+    ]);
+
+    $this->info('Conta comercial criada. Aceda a /login para entrar.');
+
+    return 0;
+})->purpose('Criar uma conta comercial com acesso apenas às mensagens comerciais');
+
 Artisan::command('resend:sync-inbox {--all : Importar todo o histórico ainda disponível no Resend}', function (ResendInboundMessageImporter $importer) {
     $key = (string) config('services.resend.inbound_key');
     if ($key === '') {
